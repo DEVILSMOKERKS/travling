@@ -1,0 +1,26 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #52635D;
+  background: #FAFAF8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --pine: #0F3D3E;
+  --teal: #0F3D3E;
+  --amber: #E85D3F;
+  --terracotta: #E85D3F;
+  --snow: #F1F5F2;
+  --natural: #FAFAF8;
+  --border: #D8E6DF;
+  --heading: #14211D;
+  --muted: #52635D;
+  --text: #52635D;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--natural); }
+button, input, select, textarea { font: inherit; }
+button, a { cursor: pointer; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { font-family: Poppins, "Segoe UI", sans-serif; color: var(--heading); margin-top: 0; }
