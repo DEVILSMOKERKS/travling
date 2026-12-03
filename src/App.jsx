@@ -185,9 +185,9 @@ function TrekList() {
         <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search treks, destinations..." />
         <select value={destination} onChange={(event) => setDestination(event.target.value)}><option value="">All destinations</option>{destinations.map((item) => <option key={item}>{item}</option>)}</select>
         <select value={difficulty} onChange={(event) => setDifficulty(event.target.value)}><option value="">All difficulty</option><option>Easy</option><option>Easy to Moderate</option><option>Moderate</option><option>Challenging</option></select>
-        <button className="button" onClick={load}>Search</button>
+        <button className="button" onClick={() => load()}>Search</button>
       </div>
-      {loading ? <div className="loading">Loading treks...</div> : error ? <div className="error-state">{error} <button onClick={load}>Retry</button></div> : treks.length ? <div className="trek-grid catalog-grid">{treks.map((trek) => <TrekCard key={trek.id} trek={trek} />)}</div> : <EmptyState text="No treks match your filters." />}
+      {loading ? <div className="loading">Loading treks...</div> : error ? <div className="error-state">{error} <button onClick={() => load()}>Retry</button></div> : treks.length ? <div className="trek-grid catalog-grid">{treks.map((trek) => <TrekCard key={trek.id} trek={trek} />)}</div> : <EmptyState text="No treks match your filters." />}
     </main>
   )
 }
