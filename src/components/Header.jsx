@@ -77,13 +77,21 @@ function Header({ settings = {} }) {
   }
 
   useEffect(() => {
+    let frameId = 0
     const updateScrollState = () => {
-      const next = window.scrollY > 80
-      setScrolled((current) => current === next ? current : next)
+      if (frameId) return
+      frameId = window.requestAnimationFrame(() => {
+        const next = window.scrollY > 80
+        setScrolled((current) => current === next ? current : next)
+        frameId = 0
+      })
     }
 
     window.addEventListener('scroll', updateScrollState, { passive: true })
-    return () => window.removeEventListener('scroll', updateScrollState)
+    return () => {
+      window.removeEventListener('scroll', updateScrollState)
+      if (frameId) window.cancelAnimationFrame(frameId)
+    }
   }, [])
 
   useEffect(() => {
@@ -164,7 +172,7 @@ function Header({ settings = {} }) {
               <TrekMenuItems onNavigate={closeMenus} />
             </div>
           </div>
-          <a className="header-nav-link" href="/#why-us" onClick={closeMenus}>Why us</a>
+          <Link className="header-nav-link" to="/why-us" onClick={closeMenus}>Why us</Link>
           <a className="header-nav-link" href="/#faqs" onClick={closeMenus}>FAQs</a>
           <Link className="header-nav-link" to="/contact" onClick={closeMenus}>Contact</Link>
           <Link className="header-nav-link header-winter-link" to="/treks?difficulty=Easy%20to%20Moderate" onClick={closeMenus}>
@@ -226,7 +234,7 @@ function Header({ settings = {} }) {
           <Link className="header-mobile-link header-mobile-winter" to="/treks?difficulty=Easy%20to%20Moderate" onClick={closeMenus}>
             Winter Treks <span className="header-new-pill">New</span>
           </Link>
-          <a className="header-mobile-link" href="/#why-us" onClick={closeMenus}>Why us</a>
+          <Link className="header-mobile-link" to="/why-us" onClick={closeMenus}>Why us</Link>
           <a className="header-mobile-link" href="/#faqs" onClick={closeMenus}>FAQs</a>
           <Link className="header-mobile-link" to="/contact" onClick={closeMenus}>Contact</Link>
         </nav>

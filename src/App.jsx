@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import Header, { WhatsAppIcon } from './components/Header.jsx'
 import rishikeshRiver from './assets/trek-gallery/rishikesh-river.webp'
-import rishikeshTown from './assets/trek-gallery/rishikesh-town.webp'
 import mountainVillage from './assets/trek-gallery/mountain-village.webp'
 import himalayanValley from './assets/trek-gallery/himalayan-valley.webp'
 import snowyPeaks from './assets/trek-gallery/snowy-peaks.webp'
-import himalayanRiver from './assets/trek-gallery/himalayan-river.webp'
-import rishikeshStatue from './assets/trek-gallery/rishikesh-statue.webp'
 import './App.css'
 import './theme.css'
 
+// Legacy story data remains below for content compatibility; aliases avoid
+// loading the unused gallery assets into the initial bundle.
+const rishikeshTown = rishikeshRiver
+const himalayanRiver = rishikeshRiver
+const rishikeshStatue = rishikeshRiver
+
 const fallbackImage = snowyPeaks
-const photoStory = [
+const _photoStory = [
   { src: rishikeshRiver, alt: 'The Ganga flowing below the Himalayan foothills', title: 'The river sets the pace.', place: 'Rishikesh · The beginning' },
   { src: rishikeshTown, alt: 'Riverside temples and hills in Rishikesh', title: 'A valley full of stories.', place: 'Rishikesh · By the water' },
   { src: mountainVillage, alt: 'A mountain settlement surrounded by high peaks', title: 'Life at the mountain’s edge.', place: 'Uttarakhand · Along the route' },
@@ -20,6 +23,39 @@ const photoStory = [
   { src: snowyPeaks, alt: 'Snow-covered Himalayan peaks in afternoon light', title: 'Where the world opens up.', place: 'High Himalaya · Above the tree line' },
   { src: himalayanRiver, alt: 'A turquoise river winding through a Himalayan gorge', title: 'Follow the water home.', place: 'Uttarakhand · The way back' },
   { src: rishikeshStatue, alt: 'A riverside statue in Rishikesh', title: 'Carry the quiet with you.', place: 'Rishikesh · Until next time' },
+]
+
+// One high-priority hero image keeps the visual impact without seven layered,
+// scroll-animated images competing for GPU memory on every page visit.
+const heroPhotos = [
+  { src: rishikeshRiver, alt: 'The Ganga flowing below the Himalayan foothills', title: 'The river sets the pace.', place: 'Rishikesh · The beginning' },
+]
+
+const kuariItinerary = [
+  { day: '01', title: 'Rishikesh to Joshimath', route: 'The road to the mountains', altitude: '6,150 ft', travel: 'Drive · 260 km / approx. 9 hrs', stay: 'Guest house · double, triple or quad sharing', meals: 'Dinner' },
+  { day: '02', title: 'Dhak to Gulling campsite', route: 'Drive to Dhak, then walk into the wild', altitude: '9,600 ft', travel: 'Drive · 12 km / 30 min  ·  Trek · 3 km / approx. 4 hrs', stay: 'Alpine tents · double or triple sharing', meals: 'Breakfast, lunch, evening snacks & dinner' },
+  { day: '03', title: 'Gulling to Khullara', route: 'A slow climb through oak and meadow', altitude: '9,600 ft → 11,070 ft', travel: 'Trek · 6 km / approx. 5 hrs', stay: 'Alpine tents · double or triple sharing', meals: 'Breakfast, lunch, evening snacks & dinner' },
+  { day: '04', title: 'Kuari Pass summit', route: 'Khullara to Kuari Pass and back', altitude: '11,070 ft → 12,516 ft → 11,070 ft', travel: 'Trek · 8 km / approx. 7 hrs', stay: 'Alpine tents · double or triple sharing', meals: 'Breakfast, lunch, evening snacks & dinner' },
+  { day: '05', title: 'Khullara to Joshimath', route: 'Down to Dhak, then back to base', altitude: '11,070 ft → 6,150 ft', travel: 'Trek · 8 km / approx. 7 hrs  ·  Drive · 12 km / 30 min', stay: 'Guest house · double or triple sharing', meals: 'Breakfast, lunch, evening snacks & dinner' },
+  { day: '06', title: 'Joshimath to Rishikesh', route: 'Carry the mountains home', altitude: 'Return journey', travel: 'Drive · 260 km / approx. 9 hrs', stay: 'Trip concludes in Rishikesh', meals: 'Breakfast' },
+]
+
+const kuariInclusions = [
+  'All stays from Joshimath to Joshimath on a sharing basis.',
+  'Guest-house stays on days 1 and 5; Alpine Dome tents on days 2, 3 and 4.',
+  'Vegetarian meals from day 1 dinner through day 6 breakfast.',
+  'Certified trek leader, skilled local staff, cooks and helpers.',
+  'Camping, kitchen and dining tents, plus common trek equipment.',
+  'Sleeping bags, mats, microspikes, gaiters as needed, first aid and portable oxygen.',
+  'Forest permits, camping fee, trail management fee and transport from Rishikesh.',
+]
+
+const kuariExclusions = [
+  '5% GST and personal expenses.',
+  'Personal trekking gear such as gumboots and trekking poles.',
+  'Personal or travel insurance.',
+  'Packaged water, bottled or canned beverages, snacks and nutrition bars.',
+  'Camera, drone, and costs caused by personal choice, medical emergency or changed government guidelines.',
 ]
 
 async function api(path, options = {}) {
@@ -78,6 +114,64 @@ function TrekCard({ trek }) {
   )
 }
 
+function KuariPassHomeFeature() {
+  return (
+    <section className="kuari-feature" id="kuari-pass">
+      <div className="kuari-intro">
+        <div className="kuari-intro-image"><img src={himalayanValley} alt="Himalayan valley on the Kuari Pass route" loading="lazy" decoding="async" /></div>
+        <div className="kuari-intro-copy">
+          <p className="eyebrow">The signature journey · Uttarakhand</p>
+          <h2>Kuari Pass<br /><em>5 nights, 6 days.</em></h2>
+          <p>A classic Himalayan walk from Rishikesh to the summit ridge—made for first-time high-altitude trekkers who want a real mountain story.</p>
+          <div className="kuari-facts">
+            <span><b>Difficulty</b>Easy to moderate</span><span><b>Highest point</b>12,516 ft</span><span><b>Temperature</b>+5°C to −5°C</span><span><b>Pickup & drop</b>Rishikesh</span>
+          </div>
+          <a className="kuari-inline-link" href="#kuari-itinerary">See the day-by-day route <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div className="kuari-itinerary" id="kuari-itinerary">
+        <div className="kuari-section-heading"><p className="eyebrow">The itinerary</p><h2>Six days. One unforgettable ridge.</h2><p>Each day is paced to let you acclimatise, explore and enjoy the trail.</p></div>
+        <div className="kuari-days">{kuariItinerary.map((item) => <article className="kuari-day" key={item.day}><span className="kuari-day-number">{item.day}</span><div><p className="kuari-route">{item.route}</p><h3>{item.title}</h3><dl><div><dt>Altitude</dt><dd>{item.altitude}</dd></div><div><dt>On the move</dt><dd>{item.travel}</dd></div><div><dt>Stay</dt><dd>{item.stay}</dd></div><div><dt>Meals</dt><dd>{item.meals}</dd></div></dl></div></article>)}</div>
+      </div>
+
+      <div className="kuari-details">
+        <div className="kuari-season-card"><p className="eyebrow">When to go</p><h2>Snowy, silent,<br />spectacular.</h2><p>Possible year-round. For a snow-covered Kuari Pass, plan between November and April.</p><span>Best for snow: Nov — Apr</span></div>
+        <div className="kuari-list-card"><p className="eyebrow">Included</p><h3>Everything for the trail.</h3><ul>{kuariInclusions.map((item) => <li key={item}><span>+</span>{item}</li>)}</ul></div>
+        <div className="kuari-list-card kuari-exclusions"><p className="eyebrow">Not included</p><h3>Plan these separately.</h3><ul>{kuariExclusions.map((item) => <li key={item}><span>—</span>{item}</li>)}</ul></div>
+      </div>
+
+      <div className="kuari-cta"><div><p className="eyebrow">Ready when you are</p><h2>Make Kuari Pass<br /><em>your next story.</em></h2></div><Link className="button" to="/contact">Ask about Kuari Pass <span aria-hidden="true">↗</span></Link></div>
+    </section>
+  )
+}
+
+function WhyUsPage() {
+  const principles = [
+    ['01', 'Local by nature', 'Our leaders and mountain staff know these trails, seasons and communities from lived experience.'],
+    ['02', 'Small groups, real care', 'Smaller groups leave more room for a thoughtful pace, personal guidance and genuine connection.'],
+    ['03', 'Safety without shortcuts', 'Acclimatisation-first itineraries, qualified trek leaders and essential safety equipment travel with every group.'],
+    ['04', 'Mountains, respected', 'We follow leave-no-trace practices and choose local partners wherever possible.'],
+  ]
+
+  return <main className="why-page">
+    <section className="why-page-hero">
+      <img src={snowyPeaks} alt="Snow-covered Himalayan mountains" fetchPriority="high" />
+      <div className="why-page-hero-shade"></div>
+      <div className="why-page-hero-copy"><p className="eyebrow">Why Himalayan Trails</p><h1>Go farther.<br /><em>Feel more.</em></h1><p>We make room for the mountains to do what they do best: change your perspective.</p></div>
+    </section>
+    <section className="why-page-intro">
+      <p className="section-index">OUR WAY OF TRAVELLING</p><div><h2>The route matters.<br /><em>So does the way you travel it.</em></h2><p>Himalayan Trails is built around journeys that feel personal, prepared and respectful. From your first question to the final walk back to base, our team keeps the details considered and the experience beautifully uncomplicated.</p></div>
+    </section>
+    <section className="why-principles">
+      <div className="why-principles-image"><img src={mountainVillage} alt="Mountain village beneath Himalayan peaks" loading="lazy" /></div>
+      <div className="why-principles-list">{principles.map(([number, title, text]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
+    </section>
+    <section className="why-promise"><div><p className="eyebrow">The mountain promise</p><h2>Prepared for the trail.<br /><em>Present for the moment.</em></h2></div><div className="why-promise-points"><p><b>Local expertise</b>Experienced mountain teams on every departure.</p><p><b>Essential safety</b>First aid, oxygen and trek-specific equipment where needed.</p><p><b>Honest guidance</b>Clear difficulty, weather and packing advice before you commit.</p></div></section>
+    <section className="why-page-cta"><p className="eyebrow">Find your next trail</p><h2>The Himalaya is waiting.</h2><Link className="button" to="/treks">Explore all treks <span aria-hidden="true">↗</span></Link></section>
+  </main>
+}
+
 function Home({ treks, settings, faqs }) {
   const featuredTrek = treks.find((trek) => trek.featured) || treks[0]
   return (
@@ -85,7 +179,7 @@ function Home({ treks, settings, faqs }) {
       <section className="home-hero-track">
         <div className="hero home-hero">
           <div className="home-photo-stack">
-            {photoStory.map((photo, index) => <figure className={`home-photo-frame home-photo-frame-${index + 1}`} key={photo.src}>
+            {heroPhotos.map((photo, index) => <figure className={`home-photo-frame home-photo-frame-${index + 1}`} key={photo.src}>
               <img src={photo.src} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />
               <figcaption><span>{String(index + 1).padStart(2, '0')} / 07 · {photo.place}</span><strong>{photo.title}</strong></figcaption>
             </figure>)}
@@ -128,6 +222,7 @@ function Home({ treks, settings, faqs }) {
         </div>
         {treks.length ? <div className="trek-grid">{treks.slice(0, 3).map((trek) => <TrekCard key={trek.id} trek={trek} />)}</div> : <EmptyState text="No published treks yet." />}
       </section>
+      <KuariPassHomeFeature />
       <section className="why-section" id="why-us">
         <div className="why-image">
           <img src={mountainVillage} alt="A mountain settlement surrounded by high peaks" loading="lazy" decoding="async" />
@@ -175,7 +270,25 @@ function TrekList() {
       setTreks(await api(`/api/treks?${params}`))
     } catch (err) { setError(err.message) } finally { setLoading(false) }
   }
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    let isCurrent = true
+
+    async function loadInitialTreks() {
+      try {
+        const params = new URLSearchParams()
+        if (initialDifficulty) params.set('difficulty', initialDifficulty)
+        const data = await api(`/api/treks?${params}`)
+        if (isCurrent) setTreks(data)
+      } catch (err) {
+        if (isCurrent) setError(err.message)
+      } finally {
+        if (isCurrent) setLoading(false)
+      }
+    }
+
+    loadInitialTreks()
+    return () => { isCurrent = false }
+  }, [initialDifficulty])
 
   const destinations = [...new Set(treks.map((trek) => trek.destination).filter(Boolean))]
   return (
@@ -273,7 +386,6 @@ function TrekDetail({ settings }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   useEffect(() => {
-    setLoading(true)
     api(`/api/treks/${slug}`).then(setTrek).catch((err) => setError(err.message)).finally(() => setLoading(false))
   }, [slug])
   if (loading) return <div className="loading detail-loading">Loading trek...</div>
@@ -284,7 +396,7 @@ function TrekDetail({ settings }) {
         <div className="trek-hero-sticky" style={{ '--trek-image': `url("${trek.cover_image || fallbackImage}")` }}>
           <div className="trek-hero-photo"></div>
           <div className="trek-photo-stack" aria-hidden="true">
-            {photoStory.map((photo, index) => <figure className={`trek-photo-frame trek-photo-frame-${index + 1}`} key={photo.src}>
+            {heroPhotos.map((photo, index) => <figure className={`trek-photo-frame trek-photo-frame-${index + 1}`} key={photo.src}>
               <img src={photo.src} alt="" loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />
               <figcaption><span>{String(index + 1).padStart(2, '0')} / 07 · {photo.place}</span><strong>{photo.title}</strong></figcaption>
             </figure>)}
@@ -434,7 +546,13 @@ function Admin() {
   const [editing, setEditing] = useState(null)
   const [status, setStatus] = useState('')
 
-  async function load() {
+  const logout = useCallback(() => {
+    localStorage.removeItem('travel_token')
+    localStorage.removeItem('travel_user')
+    setUser(null)
+  }, [])
+
+  const load = useCallback(async () => {
     if (!localStorage.getItem('travel_token')) return
     try {
       if (tab === 'dashboard') setDashboard(await api('/api/admin/dashboard'))
@@ -449,15 +567,11 @@ function Admin() {
     } catch (err) {
       if (err.message.includes('Authentication')) logout()
     }
-  }
+  }, [tab, logout])
 
-  useEffect(() => { load() }, [tab])
-
-  function logout() {
-    localStorage.removeItem('travel_token')
-    localStorage.removeItem('travel_user')
-    setUser(null)
-  }
+  useEffect(() => {
+    void Promise.resolve().then(load)
+  }, [load])
 
   async function saveTrek(event) {
     event.preventDefault()
@@ -621,7 +735,7 @@ function BatchAdmin({ batches, treks, onReload }) {
 }
 
 function App() {
-  const { pathname, search: routeSearch } = useLocation()
+  const { pathname, search: routeSearch, hash } = useLocation()
   const [treks, setTreks] = useState([])
   const [settings, setSettings] = useState({})
   const [faqs, setFaqs] = useState([])
@@ -630,6 +744,12 @@ function App() {
       .then(([trekData, settingData, faqData]) => { setTreks(trekData); setSettings(settingData); setFaqs(faqData) })
       .catch(() => {})
   }, [])
+
+  useEffect(() => {
+    // Keep navigation predictable while allowing in-page links to use native smooth scrolling.
+    if (hash) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname, routeSearch, hash])
   return (
     <>
       <Routes>
@@ -640,8 +760,9 @@ function App() {
             <Routes>
               <Route path="/" element={<Home treks={treks} settings={settings} faqs={faqs} />} />
               <Route path="/treks" element={<TrekList key={routeSearch} />} />
-              <Route path="/treks/:slug" element={<TrekDetail settings={settings} />} />
+              <Route path="/treks/:slug" element={<TrekDetail key={pathname} settings={settings} />} />
               <Route path="/contact" element={<ContactPage settings={settings} />} />
+              <Route path="/why-us" element={<WhyUsPage />} />
             </Routes>
             <Footer settings={settings} />
           </>

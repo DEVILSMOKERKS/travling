@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   font-family: Inter, "Segoe UI", sans-serif;
   color: #52635D;
@@ -17,8 +19,8 @@
   --text: #52635D;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: var(--natural); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--public-header-compact-height, 78px); }
+body { margin: 0; min-width: 320px; background: var(--natural); overflow-x: hidden; }
 button, input, select, textarea { font: inherit; }
 button, a { cursor: pointer; }
 a { color: inherit; }
