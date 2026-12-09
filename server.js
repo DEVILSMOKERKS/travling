@@ -3,8 +3,10 @@ import multer from 'multer'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
 import mysql from 'mysql2/promise'
 import {
   getLeadEmailRecipient,
@@ -26,17 +28,47 @@ const databaseConfig = {
   password: process.env.DB_PASSWORD || '',
 }
 const databaseName = process.env.DB_NAME || 'himalayan_trails'
-const seededTreksFile = path.join(__dirname, 'src', 'data', 'treksSeed.json')
-const seededTreksList = JSON.parse(fs.readFileSync(seededTreksFile, 'utf8'))
+const require = createRequire(import.meta.url)
+const seededTreksList = require('./src/data/treksSeed.json')
+
+const isVercel = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME)
+const uploadsDir = isVercel ? path.join(os.tmpdir(), 'himalayan-trails-uploads') : path.join(__dirname, 'uploads')
 
 if (!/^[a-zA-Z0-9_]+$/.test(databaseName)) {
   throw new Error('DB_NAME may contain only letters, numbers, and underscores')
 }
 
-fs.mkdirSync(path.join(__dirname, 'uploads'), { recursive: true })
+try {
+  fs.mkdirSync(uploadsDir, { recursive: true })
+} catch {
+  // Ignore read-only filesystem error
+}
 
 let db
 let dbMode = 'mysql'
+let initPromise = null
+
+async function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      if (isVercel && !process.env.DB_HOST) {
+        dbMode = 'local'
+        getLeadExportPaths()
+        return
+      }
+      try {
+        await initializeDatabase()
+        dbMode = 'mysql'
+      } catch (error) {
+        if (process.env.REQUIRE_MYSQL === '1') throw error
+        dbMode = 'local'
+        getLeadExportPaths()
+        console.warn(`[API] MySQL unavailable (${error.code || error.message}) — running in local JSON + Excel sheet mode.`)
+      }
+    })()
+  }
+  return initPromise
+}
 
 async function execute(sql, values = []) {
   const [result] = await db.execute(sql, values)
@@ -184,7 +216,11 @@ async function initializeDatabase() {
 }
 
 app.use(express.json({ limit: '2mb' }))
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
+app.use('/uploads', express.static(uploadsDir))
+app.use(async (_req, _res, next) => {
+  await ensureInitialized()
+  next()
+})
 
 function signUser(user) {
   return jwt.sign({ id: user.id, role: user.role, name: user.name }, jwtSecret, { expiresIn: '8h' })
@@ -635,7 +671,10 @@ app.delete('/api/admin/inquiries/:id', auth, async (req, res) => {
 
 const upload = multer({
   storage: multer.diskStorage({
-    destination: path.join(__dirname, 'uploads'),
+    destination: (_req, _file, callback) => {
+      fs.mkdirSync(uploadsDir, { recursive: true })
+      callback(null, uploadsDir)
+    },
     filename: (_req, file, callback) => {
       const safe = file.originalname.replace(/[^a-z0-9._-]/gi, '-')
       callback(null, `${Date.now()}-${safe}`)
@@ -668,19 +707,16 @@ app.use((error, _req, res, _next) => {
   res.status(500).json({ error: 'Server error' })
 })
 
-initializeDatabase()
-  .then(() => {
-    dbMode = 'mysql'
-    app.listen(port, () => console.log(`Travel API (MySQL + Excel + Nodemailer -> ${getLeadEmailRecipient()}) running on http://localhost:${port}`))
-  })
-  .catch((error) => {
-    if (process.env.REQUIRE_MYSQL === '1') {
+if (!isVercel) {
+  ensureInitialized()
+    .then(() => {
+      const modeLabel = dbMode === 'mysql' ? 'MySQL' : 'Local'
+      app.listen(port, () => console.log(`Travel API (${modeLabel} + Excel + Nodemailer -> ${getLeadEmailRecipient()}) running on http://localhost:${port}`))
+    })
+    .catch((error) => {
       console.error('Could not start the API. Check that XAMPP MySQL is running and DB_* values in .env are correct.', error)
       process.exitCode = 1
-      return
-    }
-    dbMode = 'local'
-    getLeadExportPaths()
-    console.warn(`[API] MySQL unavailable (${error.code || error.message}) — running in local JSON + Excel sheet mode.`)
-    app.listen(port, () => console.log(`Travel API (Local + Excel + Nodemailer -> ${getLeadEmailRecipient()}) running on http://localhost:${port}`))
-  })
+    })
+}
+
+export default app

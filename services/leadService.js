@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import nodemailer from 'nodemailer'
@@ -6,12 +7,19 @@ import * as XLSX from 'xlsx'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
-const dataDir = path.join(rootDir, 'data')
+const bundledDataDir = path.join(rootDir, 'data')
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME)
+const dataDir = isServerless ? path.join(os.tmpdir(), 'himalayan-trails-data') : bundledDataDir
 const leadsJsonPath = path.join(dataDir, 'leads.json')
+const bundledLeadsJsonPath = path.join(bundledDataDir, 'leads.json')
 const leadsXlsxPath = path.join(dataDir, 'leads.xlsx')
 const leadsCsvPath = path.join(dataDir, 'leads.csv')
 
-fs.mkdirSync(dataDir, { recursive: true })
+try {
+  fs.mkdirSync(dataDir, { recursive: true })
+} catch {
+  // Ignore read-only fallback
+}
 
 export function getLeadEmailRecipient() {
   return (process.env.LEAD_EMAIL || 'kunalsainisbr@gmail.com').trim()
@@ -37,8 +45,11 @@ function createTransporter() {
 
 export function readAllLeads() {
   try {
-    if (!fs.existsSync(leadsJsonPath)) return []
-    const raw = fs.readFileSync(leadsJsonPath, 'utf8')
+    const targetPath = fs.existsSync(leadsJsonPath)
+      ? leadsJsonPath
+      : (fs.existsSync(bundledLeadsJsonPath) ? bundledLeadsJsonPath : null)
+    if (!targetPath) return []
+    const raw = fs.readFileSync(targetPath, 'utf8')
     const parsed = JSON.parse(raw)
     return Array.isArray(parsed) ? parsed : []
   } catch {
@@ -139,30 +150,34 @@ export function syncLeadSheets(leads) {
   ]
   XLSX.utils.book_append_sheet(workbook, clicksSheet, 'Click Events')
 
-  XLSX.writeFile(workbook, leadsXlsxPath)
+  try {
+    XLSX.writeFile(workbook, leadsXlsxPath)
 
-  const headers = Object.keys(inquiryRows[0] || {
-    'Lead ID': '',
-    'Type': '',
-    'Date & Time (IST)': '',
-    'Customer Name': '',
-    'Phone / WhatsApp': '',
-    'Email': '',
-    'Trek / Package': '',
-    'Travellers': '',
-    'Pickup / City': '',
-    'Action / Source': '',
-    'Page URL': '',
-    'Estimated Value (INR)': '',
-    'Status': '',
-    'Email Alert': '',
-    'Notes / Details': '',
-  })
-  const csvLines = [
-    headers.map(csvEscape).join(','),
-    ...inquiryRows.map((row) => headers.map((h) => csvEscape(row[h])).join(',')),
-  ]
-  fs.writeFileSync(leadsCsvPath, `\uFEFF${csvLines.join('\r\n')}`, 'utf8')
+    const headers = Object.keys(inquiryRows[0] || {
+      'Lead ID': '',
+      'Type': '',
+      'Date & Time (IST)': '',
+      'Customer Name': '',
+      'Phone / WhatsApp': '',
+      'Email': '',
+      'Trek / Package': '',
+      'Travellers': '',
+      'Pickup / City': '',
+      'Action / Source': '',
+      'Page URL': '',
+      'Estimated Value (INR)': '',
+      'Status': '',
+      'Email Alert': '',
+      'Notes / Details': '',
+    })
+    const csvLines = [
+      headers.map(csvEscape).join(','),
+      ...inquiryRows.map((row) => headers.map((h) => csvEscape(row[h])).join(',')),
+    ]
+    fs.writeFileSync(leadsCsvPath, `\uFEFF${csvLines.join('\r\n')}`, 'utf8')
+  } catch (err) {
+    console.warn('[Excel Sync] Could not write sheet:', err.message)
+  }
 
   return { leadsXlsxPath, leadsCsvPath }
 }
@@ -302,7 +317,12 @@ export async function recordLeadAndNotify(rawLead, { sendEmail = true } = {}) {
   }
 
   const updated = [lead, ...existing].slice(0, 2000)
-  fs.writeFileSync(leadsJsonPath, JSON.stringify(updated, null, 2), 'utf8')
+  try {
+    fs.mkdirSync(dataDir, { recursive: true })
+    fs.writeFileSync(leadsJsonPath, JSON.stringify(updated, null, 2), 'utf8')
+  } catch (err) {
+    console.warn('[Lead Store] Could not write leads.json:', err.message)
+  }
   syncLeadSheets(updated)
   void forwardToGoogleSheets(lead)
 
