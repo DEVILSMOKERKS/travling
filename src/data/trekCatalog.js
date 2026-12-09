@@ -6,6 +6,7 @@ import rishikeshRiver from '../assets/trek-gallery/rishikesh-river.webp'
 import rishikeshStatue from '../assets/trek-gallery/rishikesh-statue.webp'
 import rishikeshTown from '../assets/trek-gallery/rishikesh-town.webp'
 import snowyPeaks from '../assets/trek-gallery/snowy-peaks.webp'
+import himalayanSnowHero from '../assets/trek-gallery/himalayan-snow-hero.jpg'
 
 export const imageByKey = {
   'himalayan-river': { src: himalayanRiver, alt: 'Turquoise Himalayan river winding through alpine gorge' },
@@ -15,6 +16,7 @@ export const imageByKey = {
   'rishikesh-statue': { src: rishikeshStatue, alt: 'Riverside landmark along the Ganga in Rishikesh' },
   'rishikesh-town': { src: rishikeshTown, alt: 'Himalayan foothills and river valley town' },
   'snowy-peaks': { src: snowyPeaks, alt: 'Snow-covered Himalayan peaks glowing in afternoon light' },
+  'himalayan-snow-hero': { src: himalayanSnowHero, alt: 'Snowfall over snow-covered Himalayan mountain peaks at twilight' },
 }
 
 export const defaultHeroImage = snowyPeaks

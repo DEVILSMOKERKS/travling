@@ -1,34 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Alpine Editorial Travel Palette */
-  --color-navy: #0F2622;
-  --color-navy-light: #193B35;
-  --color-accent: #E26D2D;
-  --color-accent-hover: #C8561A;
-  --color-accent-soft: #FFF0E6;
-  --color-gold: #D99B26;
-  --color-bg: #F8F5EE;
+  /* Vibrant Himalayan Expedition Palette (Royal Indigo · Sunset Coral · Glacier Sky · Marigold) */
+  --color-navy: #131C3E;
+  --color-navy-light: #24346B;
+  --color-accent: #FF5A2C;
+  --color-accent-hover: #E04318;
+  --color-accent-soft: #FFF0EA;
+  --color-gold: #F59E0B;
+  --color-sky: #0EA5E9;
+  --color-sky-soft: #E0F2FE;
+  --color-rose: #EC4899;
+  --color-violet: #7C3AED;
+  --color-bg: #F4F7FF;
   --color-surface: #FFFFFF;
-  --color-surface-warm: #F1ECE1;
+  --color-surface-warm: #FFF3E8;
 
   /* Supporting Neutrals */
-  --color-text: #162623;
-  --color-muted: #556662;
-  --color-border: #E2DDD1;
+  --color-text: #141B34;
+  --color-muted: #525E80;
+  --color-border: #DFE5F4;
 
   /* Semantic & WhatsApp-Only Green */
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #1EBE5D;
   --color-danger: #B91C1C;
   --color-danger-bg: #FEE2E2;
-  --color-success: #166534;
-  --color-success-bg: #DCFCE7;
+  --color-success: #0369A1;
+  --color-success-bg: #E0F2FE;
 
   /* Overlays */
-  --overlay-hero-start: rgba(10, 26, 23, 0.86);
-  --overlay-hero-mid: rgba(15, 38, 34, 0.56);
-  --overlay-hero-end: rgba(15, 38, 34, 0.28);
+  --overlay-hero-start: rgba(13, 20, 48, 0.84);
+  --overlay-hero-mid: rgba(19, 28, 62, 0.56);
+  --overlay-hero-end: rgba(19, 28, 62, 0.28);
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;
@@ -51,9 +55,9 @@
   --radius-lg: 20px;
   --radius-xl: 26px;
   --radius-pill: 999px;
-  --shadow-sm: 0 2px 12px rgba(15, 38, 34, 0.06);
-  --shadow-card: 0 12px 32px rgba(15, 38, 34, 0.08);
-  --shadow-hover: 0 22px 46px rgba(15, 38, 34, 0.14);
+  --shadow-sm: 0 2px 12px rgba(19, 28, 62, 0.07);
+  --shadow-card: 0 12px 32px rgba(19, 28, 62, 0.09);
+  --shadow-hover: 0 22px 46px rgba(19, 28, 62, 0.16);
 
   /* Spacing & Layout */
   --space-1: 4px;
