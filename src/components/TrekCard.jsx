@@ -4,6 +4,7 @@ import { CalendarIcon, ClockIcon, HeartIcon, MountainIcon, StarIcon, WhatsAppIco
 import { buildTrekWhatsAppMessage, buildWhatsAppUrl } from '../config/siteConfig.js'
 import { useTravel } from '../context/travelStore.js'
 import { defaultFallbackImage } from '../data/trekCatalog.js'
+import { trackLeadClick } from '../utils/leadTracker.js'
 
 function getDifficultyTone(difficulty = '') {
   const value = difficulty.toLowerCase()
@@ -81,7 +82,17 @@ export default function TrekCard({ trek }) {
         <button
           type="button"
           className={`trek-wishlist-btn ${saved ? 'is-saved' : ''}`}
-          onClick={() => toggleSaved(trek.slug)}
+          onClick={() => {
+            if (!saved) {
+              trackLeadClick({
+                action: 'wishlist_save',
+                source: 'Trek Card Heart Button',
+                trekName: trek.name,
+                notifyEmail: false,
+              })
+            }
+            toggleSaved(trek.slug)
+          }}
           aria-pressed={saved}
           aria-label={saved ? `Remove ${trek.name} from bucket list` : `Save ${trek.name} to bucket list`}
           title={saved ? 'Saved in Bucket List' : 'Save to Bucket List'}
@@ -141,6 +152,13 @@ export default function TrekCard({ trek }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`Enquire on WhatsApp about ${trek.name}`}
+              onClick={() =>
+                trackLeadClick({
+                  action: 'whatsapp_click',
+                  source: 'Trek Card WhatsApp Button',
+                  trekName: trek.name,
+                })
+              }
             >
               <WhatsAppIcon className="icon-sm" />
               <span>WhatsApp</span>

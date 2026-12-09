@@ -3,6 +3,7 @@ import Button from './Button.jsx'
 import { CheckCircleIcon, WhatsAppIcon } from './Icons.jsx'
 import { buildWhatsAppUrl } from '../config/siteConfig.js'
 import { useTravel } from '../context/travelStore.js'
+import { trackLeadClick } from '../utils/leadTracker.js'
 
 const TRIP_ADDONS = [
   { id: 'gear', label: 'Alpine Gear Rental Kit', price: 1200 },
@@ -90,9 +91,13 @@ export default function InquiryForm({
       phone: form.phone.trim(),
       email: form.email.trim(),
       trekId: activeTrek?.id && Number(activeTrek.id) > 0 ? Number(activeTrek.id) : null,
+      trekName: activeTrek?.name || 'General / Custom',
       batchId: activeBatchId ? Number(activeBatchId) : null,
       travelers: groupCount,
       pickup: form.pickup.trim(),
+      estimatedTotal: estimatedTotal || '',
+      source: trek ? `Trek Detail (${trek.name})` : 'Contact / Enquiry Page',
+      page: typeof window !== 'undefined' ? window.location.pathname : '/',
       message: noteParts.join(' | '),
     }
 
@@ -331,6 +336,17 @@ export default function InquiryForm({
           href={buildWhatsAppUrl(whatsappText)}
           target="_blank"
           rel="noreferrer"
+          onClick={() =>
+            trackLeadClick({
+              action: 'whatsapp_click',
+              source: 'Inquiry Form WhatsApp Button',
+              trekName: activeTrek?.name || 'General / Custom',
+              name: form.name.trim(),
+              phone: form.phone.trim(),
+              email: form.email.trim(),
+              message: whatsappText,
+            })
+          }
         >
           <WhatsAppIcon className="icon-sm" />
           <span>WhatsApp</span>

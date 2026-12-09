@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Button from './Button.jsx'
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from './Icons.jsx'
+import { BrandLogoMark, ClockIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from './Icons.jsx'
 import { buildWhatsAppUrl, getContactInfo } from '../config/siteConfig.js'
+import { trackLeadClick } from '../utils/leadTracker.js'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -20,6 +21,12 @@ export default function Footer({ settings = {}, treks = [] }) {
       setNewsletterStatus('Please enter a valid email address.')
       return
     }
+    trackLeadClick({
+      action: 'newsletter_signup',
+      source: 'Footer Newsletter Form',
+      email: trimmed,
+      message: 'Subscribed for seasonal Himalayan trek dates & offers',
+    })
     setNewsletterStatus('Subscribed! Watch your inbox for seasonal Himalayan trek dates.')
     setNewsletterEmail('')
   }
@@ -30,11 +37,13 @@ export default function Footer({ settings = {}, treks = [] }) {
         <div className="footer-grid">
           <div className="footer-col footer-brand-col">
             <Link className="brand footer-brand" to="/">
-              <span className="brand-mark" aria-hidden="true">HT</span>
+              <span className="brand-mark" aria-hidden="true">
+                <BrandLogoMark className="brand-logo-svg" />
+              </span>
               <span>{contact.siteName}</span>
             </Link>
             <p className="footer-tagline">
-              Thoughtful, safety-first Himalayan treks led by certified local mountain guides across Uttarakhand &amp; Himachal Pradesh.
+              Thoughtful, safety-first Himalayan treks led by certified local mountain guides across Uttarakhand, Himachal Pradesh, Kashmir &amp; Sikkim.
             </p>
             <div className="footer-socials" aria-label="Social links">
               <a href={contact.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
@@ -93,7 +102,17 @@ export default function Footer({ settings = {}, treks = [] }) {
               </li>
               <li>
                 <WhatsAppIcon className="icon-xs" />
-                <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer">
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() =>
+                    trackLeadClick({
+                      action: 'whatsapp_click',
+                      source: 'Footer Contact WhatsApp',
+                    })
+                  }
+                >
                   Chat on WhatsApp
                 </a>
               </li>

@@ -6,6 +6,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import mysql from 'mysql2/promise'
+import {
+  getLeadEmailRecipient,
+  getLeadExportPaths,
+  isSmtpConfigured,
+  readAllLeads,
+  recordLeadAndNotify,
+  sendLeadEmail,
+} from './services/leadService.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
@@ -18,6 +26,8 @@ const databaseConfig = {
   password: process.env.DB_PASSWORD || '',
 }
 const databaseName = process.env.DB_NAME || 'himalayan_trails'
+const seededTreksFile = path.join(__dirname, 'src', 'data', 'treksSeed.json')
+const seededTreksList = JSON.parse(fs.readFileSync(seededTreksFile, 'utf8'))
 
 if (!/^[a-zA-Z0-9_]+$/.test(databaseName)) {
   throw new Error('DB_NAME may contain only letters, numbers, and underscores')
@@ -26,6 +36,7 @@ if (!/^[a-zA-Z0-9_]+$/.test(databaseName)) {
 fs.mkdirSync(path.join(__dirname, 'uploads'), { recursive: true })
 
 let db
+let dbMode = 'mysql'
 
 async function execute(sql, values = []) {
   const [result] = await db.execute(sql, values)
@@ -165,7 +176,7 @@ async function initializeDatabase() {
   await execute(`INSERT IGNORE INTO settings (\`key\`, value) VALUES
     ('site_name', 'Himalayan Trails'),
     ('phone', '+91 98765 43210'),
-    ('email', 'hello@himalayantrails.com'),
+    ('email', 'kunalsainisbr@gmail.com'),
     ('whatsapp', '919876543210'),
     ('hero_title', 'Walk beyond the ordinary'),
     ('hero_subtitle', 'Small-group Himalayan treks, thoughtfully led and deeply memorable.')
@@ -211,6 +222,13 @@ async function trekForApi(row) {
 
 app.post('/api/admin/auth/login', async (req, res) => {
   const { email, password } = req.body
+  if (dbMode === 'local') {
+    if (email === 'admin@himalayan.com' && password === 'admin123') {
+      const user = { id: 1, name: 'Administrator', email: 'admin@himalayan.com', role: 'admin' }
+      return res.json({ token: signUser(user), user })
+    }
+    return res.status(401).json({ error: 'Invalid email or password' })
+  }
   const user = await one('SELECT * FROM users WHERE email = ?', [email])
   if (!user || !bcrypt.compareSync(password || '', user.password_hash)) {
     return res.status(401).json({ error: 'Invalid email or password' })
@@ -219,6 +237,14 @@ app.post('/api/admin/auth/login', async (req, res) => {
 })
 
 app.get('/api/settings', async (_req, res) => {
+  if (dbMode === 'local') {
+    return res.json({
+      site_name: 'Himalayan Trails',
+      email: getLeadEmailRecipient(),
+      hero_title: 'Walk beyond the ordinary',
+      hero_subtitle: 'Small-group Himalayan treks led by certified local mountain guides across Uttarakhand, Himachal Pradesh & Kashmir.',
+    })
+  }
   const rows = await many('SELECT `key`, value FROM settings')
   res.json(Object.fromEntries(rows.map((row) => [row.key, row.value])))
 })
@@ -227,6 +253,13 @@ app.get('/api/treks', async (req, res) => {
   const search = (req.query.search || '').toLowerCase()
   const destination = (req.query.destination || '').toLowerCase()
   const difficulty = (req.query.difficulty || '').toLowerCase()
+  if (dbMode === 'local') {
+    let rows = seededTreksList.filter((t) => t.status === 'published')
+    if (search) rows = rows.filter((row) => `${row.name} ${row.destination} ${row.starting_point} ${row.category}`.toLowerCase().includes(search))
+    if (destination) rows = rows.filter((row) => (row.destination || '').toLowerCase() === destination)
+    if (difficulty) rows = rows.filter((row) => (row.difficulty || '').toLowerCase().includes(difficulty))
+    return res.json(rows)
+  }
   let rows = await many("SELECT * FROM treks WHERE status = 'published' ORDER BY display_order, id")
   if (search) rows = rows.filter((row) => `${row.name} ${row.destination} ${row.starting_point} ${row.category}`.toLowerCase().includes(search))
   if (destination) rows = rows.filter((row) => (row.destination || '').toLowerCase() === destination)
@@ -240,16 +273,55 @@ app.get('/api/treks', async (req, res) => {
 })
 
 app.get('/api/treks/:slug', async (req, res) => {
+  if (dbMode === 'local') {
+    const match = seededTreksList.find((t) => t.slug === req.params.slug && t.status === 'published')
+    if (!match) return res.status(404).json({ error: 'Trek not found' })
+    return res.json(match)
+  }
   const row = await one("SELECT * FROM treks WHERE slug = ? AND status = 'published'", [req.params.slug])
   if (!row) return res.status(404).json({ error: 'Trek not found' })
   res.json(await trekForApi(row))
 })
 
-app.get('/api/faqs', async (_req, res) => res.json(await many('SELECT * FROM faqs ORDER BY display_order')))
+app.get('/api/faqs', async (_req, res) => {
+  if (dbMode === 'local') return res.json([])
+  return res.json(await many('SELECT * FROM faqs ORDER BY display_order'))
+})
+
+app.post('/api/leads/track', async (req, res) => {
+  const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {}
+  const action = String(body.action || 'click').slice(0, 60)
+  const source = String(body.source || 'website').slice(0, 120)
+  const trekName = String(body.trekName || '').slice(0, 160)
+  const page = String(body.page || '/').slice(0, 200)
+  const email = typeof body.email === 'string' ? body.email.trim().slice(0, 254) : ''
+  const phone = typeof body.phone === 'string' ? body.phone.trim().slice(0, 40) : ''
+  const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : ''
+  const message = typeof body.message === 'string' ? body.message.trim().slice(0, 1000) : ''
+  const shouldEmail = body.notifyEmail !== false && ['whatsapp_click', 'phone_click', 'email_click', 'newsletter_signup', 'custom_trip_click'].includes(action)
+
+  const lead = await recordLeadAndNotify(
+    {
+      type: action === 'newsletter_signup' ? 'newsletter' : 'click',
+      action,
+      source,
+      trekName,
+      page,
+      email,
+      phone,
+      name,
+      message,
+      status: 'Tracked',
+    },
+    { sendEmail: shouldEmail }
+  )
+
+  res.status(201).json({ ok: true, leadId: lead.leadId, emailStatus: lead.emailStatus })
+})
 
 app.post('/api/inquiries', async (req, res) => {
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {}
-  const { name, phone, email, trekId, batchId, travelers, pickup, message } = body
+  const { name, phone, email, trekId, batchId, travelers, pickup, message, trekName, estimatedTotal, source, page } = body
   if (typeof name !== 'string' || !name.trim() || typeof phone !== 'string' || !phone.trim()) {
     return res.status(400).json({ error: 'Name and phone are required' })
   }
@@ -272,14 +344,22 @@ app.post('/api/inquiries', async (req, res) => {
   if (batchIdValue !== null && (!Number.isSafeInteger(batchIdValue) || batchIdValue < 1)) {
     return res.status(400).json({ error: 'Selected departure is invalid' })
   }
-  if (trekIdValue !== null && !(await one('SELECT id FROM treks WHERE id = ?', [trekIdValue]))) {
-    return res.status(400).json({ error: 'Selected trek is invalid' })
-  }
-  if (batchIdValue !== null) {
-    const batch = await one('SELECT trek_id FROM trek_batches WHERE id = ?', [batchIdValue])
-    if (!batch || trekIdValue === null || batch.trek_id !== trekIdValue) {
-      return res.status(400).json({ error: 'Selected departure does not match the trek' })
+
+  let resolvedTrekName = typeof trekName === 'string' ? trekName.trim() : ''
+  if (dbMode === 'mysql') {
+    if (trekIdValue !== null) {
+      const trekRow = await one('SELECT id, name FROM treks WHERE id = ?', [trekIdValue])
+      if (!trekRow) return res.status(400).json({ error: 'Selected trek is invalid' })
+      if (!resolvedTrekName) resolvedTrekName = trekRow.name
     }
+    if (batchIdValue !== null) {
+      const batch = await one('SELECT trek_id FROM trek_batches WHERE id = ?', [batchIdValue])
+      if (!batch || trekIdValue === null || batch.trek_id !== trekIdValue) {
+        return res.status(400).json({ error: 'Selected departure does not match the trek' })
+      }
+    }
+  } else if (trekIdValue !== null && !resolvedTrekName) {
+    resolvedTrekName = seededTreksList.find((t) => Number(t.id) === trekIdValue)?.name || ''
   }
 
   const travelerCount = travelers == null || travelers === '' ? 1 : Number(travelers)
@@ -297,14 +377,64 @@ app.post('/api/inquiries', async (req, res) => {
   }
 
   const inquiryNo = `HT-${Date.now().toString().slice(-8)}`
-  const result = await execute(`INSERT INTO inquiries
-    (inquiry_no, name, phone, email, trek_id, batch_id, travelers, pickup, message)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  [inquiryNo, name.trim(), phone.trim(), trimmedEmail, trekIdValue, batchIdValue, travelerCount, pickupValue.trim(), messageValue.trim()])
-  res.status(201).json({ id: result.insertId, inquiryNo, message: 'Inquiry received' })
+  let insertId = Date.now()
+  if (dbMode === 'mysql') {
+    const result = await execute(`INSERT INTO inquiries
+      (inquiry_no, name, phone, email, trek_id, batch_id, travelers, pickup, message)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [inquiryNo, name.trim(), phone.trim(), trimmedEmail, trekIdValue, batchIdValue, travelerCount, pickupValue.trim(), messageValue.trim()])
+    insertId = result.insertId
+  }
+
+  const lead = await recordLeadAndNotify(
+    {
+      leadId: inquiryNo,
+      type: 'inquiry',
+      name: name.trim(),
+      phone: phone.trim(),
+      email: trimmedEmail,
+      trekName: resolvedTrekName || 'General / Custom',
+      travelers: travelerCount,
+      pickup: pickupValue.trim(),
+      action: 'inquiry_submit',
+      source: typeof source === 'string' && source ? source : 'Inquiry Form',
+      page: typeof page === 'string' && page ? page : '/',
+      estimatedTotal: estimatedTotal || '',
+      message: messageValue.trim(),
+      status: 'New',
+    },
+    { sendEmail: true }
+  )
+
+  res.status(201).json({
+    id: insertId,
+    inquiryNo,
+    emailStatus: lead.emailStatus,
+    message: 'Inquiry received',
+  })
 })
 
 app.get('/api/admin/dashboard', auth, async (_req, res) => {
+  if (dbMode === 'local') {
+    const allLeads = readAllLeads()
+    const inquiries = allLeads.filter((l) => l.type === 'inquiry')
+    return res.json({
+      totalTreks: seededTreksList.length,
+      publishedTreks: seededTreksList.filter((t) => t.status === 'published').length,
+      draftTreks: 0,
+      upcomingBatches: seededTreksList.reduce((sum, t) => sum + (t.batches?.length || 0), 0),
+      totalInquiries: inquiries.length,
+      newInquiries: inquiries.filter((l) => l.status === 'New').length,
+      recentInquiries: inquiries.slice(0, 5).map((l, idx) => ({
+        id: idx + 1,
+        inquiry_no: l.leadId,
+        name: l.name,
+        phone: l.phone,
+        trek_name: l.trekName,
+        status: l.status,
+      })),
+    })
+  }
   const totalTreks = Number((await one('SELECT COUNT(*) AS count FROM treks')).count)
   const publishedTreks = Number((await one("SELECT COUNT(*) AS count FROM treks WHERE status = 'published'")).count)
   const draftTreks = Number((await one("SELECT COUNT(*) AS count FROM treks WHERE status = 'draft'")).count)
@@ -429,11 +559,67 @@ app.delete('/api/admin/batches/:id', auth, async (req, res) => {
 })
 
 app.get('/api/admin/inquiries', auth, async (_req, res) => {
+  if (dbMode === 'local') {
+    return res.json(
+      readAllLeads()
+        .filter((l) => l.type === 'inquiry')
+        .map((l, idx) => ({
+          id: idx + 1,
+          inquiry_no: l.leadId,
+          created_at: l.createdAt,
+          name: l.name,
+          phone: l.phone,
+          email: l.email,
+          trek_name: l.trekName,
+          travelers: l.travelers,
+          status: l.status || 'New',
+          internal_notes: l.message,
+        }))
+    )
+  }
   res.json(await many(`
     SELECT i.*, t.name AS trek_name, b.departure_date AS batch_date
     FROM inquiries i LEFT JOIN treks t ON t.id=i.trek_id LEFT JOIN trek_batches b ON b.id=i.batch_id
     ORDER BY i.created_at DESC
   `))
+})
+
+app.get('/api/admin/leads', auth, (_req, res) => {
+  res.json({
+    leads: readAllLeads(),
+    leadEmail: getLeadEmailRecipient(),
+    smtpConfigured: isSmtpConfigured(),
+    excelFile: 'data/leads.xlsx',
+    csvFile: 'data/leads.csv',
+  })
+})
+
+app.get('/api/admin/leads/export', auth, (req, res) => {
+  const format = String(req.query.format || 'xlsx').toLowerCase()
+  const { leadsXlsxPath, leadsCsvPath } = getLeadExportPaths()
+  if (format === 'csv') {
+    return res.download(leadsCsvPath, 'himalayan-trails-leads.csv')
+  }
+  return res.download(leadsXlsxPath, 'himalayan-trails-leads.xlsx')
+})
+
+app.post('/api/admin/leads/test-email', auth, async (_req, res) => {
+  const result = await sendLeadEmail({
+    leadId: `TEST-${Date.now().toString().slice(-5)}`,
+    type: 'inquiry',
+    createdAt: new Date().toISOString(),
+    name: 'Test Lead Alert',
+    phone: '+91 98765 43210',
+    email: getLeadEmailRecipient(),
+    trekName: 'Kuari Pass Trek (SMTP Test)',
+    travelers: 2,
+    pickup: 'Rishikesh',
+    source: 'Admin Panel Test Button',
+    page: '/admin',
+    estimatedTotal: 20998,
+    message: 'This is a test lead alert from Himalayan Trails Nodemailer.',
+  })
+  res.json(result)
 })
 
 app.put('/api/admin/inquiries/:id', auth, async (req, res) => {
@@ -483,8 +669,18 @@ app.use((error, _req, res, _next) => {
 })
 
 initializeDatabase()
-  .then(() => app.listen(port, () => console.log(`Travel API running on http://localhost:${port}`)))
+  .then(() => {
+    dbMode = 'mysql'
+    app.listen(port, () => console.log(`Travel API (MySQL + Excel + Nodemailer -> ${getLeadEmailRecipient()}) running on http://localhost:${port}`))
+  })
   .catch((error) => {
-    console.error('Could not start the API. Check that XAMPP MySQL is running and DB_* values in .env are correct.', error)
-    process.exitCode = 1
+    if (process.env.REQUIRE_MYSQL === '1') {
+      console.error('Could not start the API. Check that XAMPP MySQL is running and DB_* values in .env are correct.', error)
+      process.exitCode = 1
+      return
+    }
+    dbMode = 'local'
+    getLeadExportPaths()
+    console.warn(`[API] MySQL unavailable (${error.code || error.message}) — running in local JSON + Excel sheet mode.`)
+    app.listen(port, () => console.log(`Travel API (Local + Excel + Nodemailer -> ${getLeadEmailRecipient()}) running on http://localhost:${port}`))
   })

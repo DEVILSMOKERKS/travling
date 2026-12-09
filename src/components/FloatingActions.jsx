@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ArrowUpIcon, WhatsAppIcon } from './Icons.jsx'
 import { buildWhatsAppUrl } from '../config/siteConfig.js'
+import { trackLeadClick } from '../utils/leadTracker.js'
 
 export default function FloatingActions({ trekName }) {
   const { pathname } = useLocation()
@@ -38,6 +39,13 @@ export default function FloatingActions({ trekName }) {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat with us on WhatsApp"
+        onClick={() =>
+          trackLeadClick({
+            action: 'whatsapp_click',
+            source: 'Floating WhatsApp Button',
+            trekName: trekName || '',
+          })
+        }
       >
         <span className="floating-whatsapp-tooltip" aria-hidden="true">Chat with us</span>
         <WhatsAppIcon className="icon-md" />

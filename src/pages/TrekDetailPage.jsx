@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Button from '../components/Button.jsx'
+import ElevationProfile from '../components/ElevationProfile.jsx'
 import {
   CalendarIcon,
   ClockIcon,
@@ -16,6 +17,7 @@ import TrekCard from '../components/TrekCard.jsx'
 import { buildTrekWhatsAppMessage, buildWhatsAppUrl } from '../config/siteConfig.js'
 import { useTravel } from '../context/travelStore.js'
 import { defaultFallbackImage, enrichTrek, seededTreks } from '../data/trekCatalog.js'
+import { trackLeadClick } from '../utils/leadTracker.js'
 
 function readPackList(slug) {
   try {
@@ -190,7 +192,20 @@ export default function TrekDetailPage({ treks = [] }) {
               <Button variant="primary" size="lg" href="#inquiry">
                 Book / Enquire Now
               </Button>
-              <Button variant="whatsapp" size="lg" href={whatsappUrl} target="_blank" rel="noreferrer">
+              <Button
+                variant="whatsapp"
+                size="lg"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() =>
+                  trackLeadClick({
+                    action: 'whatsapp_click',
+                    source: 'Trek Detail Hero WhatsApp',
+                    trekName: trek.name,
+                  })
+                }
+              >
                 <WhatsAppIcon className="icon-sm" />
                 <span>Enquire on WhatsApp</span>
               </Button>
@@ -296,6 +311,7 @@ export default function TrekDetailPage({ treks = [] }) {
             <section className="detail-card" id="itinerary">
               <p className="eyebrow">Day-by-Day Plan</p>
               <h2>Detailed Itinerary</h2>
+              <ElevationProfile itinerary={trek.itinerary} maxAltitude={trek.altitude} />
               <div className="itinerary-accordion">
                 {trek.itinerary.map((day) => {
                   const isOpen = openDay === day.day_number
@@ -477,7 +493,20 @@ export default function TrekDetailPage({ treks = [] }) {
           <strong>{priceText}</strong>
         </div>
         <div className="mobile-book-buttons">
-          <Button variant="whatsapp" size="sm" href={whatsappUrl} target="_blank" rel="noreferrer">
+          <Button
+            variant="whatsapp"
+            size="sm"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() =>
+              trackLeadClick({
+                action: 'whatsapp_click',
+                source: 'Mobile Sticky Bar WhatsApp',
+                trekName: trek.name,
+              })
+            }
+          >
             <WhatsAppIcon className="icon-xs" />
             <span>WhatsApp</span>
           </Button>

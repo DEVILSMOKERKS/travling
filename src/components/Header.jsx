@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Button from './Button.jsx'
-import { ArrowRightIcon, CloseIcon, HeartIcon, MailIcon, PhoneIcon, WhatsAppIcon } from './Icons.jsx'
+import { ArrowRightIcon, BrandLogoMark, CloseIcon, HeartIcon, MailIcon, PhoneIcon, WhatsAppIcon } from './Icons.jsx'
 import { buildWhatsAppUrl, getContactInfo } from '../config/siteConfig.js'
 import { useTravel } from '../context/travelStore.js'
 
@@ -145,7 +145,9 @@ export default function Header({ settings = {} }) {
           onClick={closeMenus}
           aria-label={`${contact.siteName} home`}
         >
-          <span className="brand-mark" aria-hidden="true">HT</span>
+          <span className="brand-mark" aria-hidden="true">
+            <BrandLogoMark className="brand-logo-svg" />
+          </span>
           <span className="header-brand-name">{contact.siteName}</span>
         </Link>
 

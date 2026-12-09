@@ -7,12 +7,21 @@ import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import {
   ArrowRightIcon,
+  AwardIcon,
   ClockIcon,
+  CloudRainIcon,
+  CompassIcon,
+  FlowerIcon,
+  LeafIcon,
   MailIcon,
   MapPinIcon,
   MountainIcon,
   PhoneIcon,
   SearchIcon,
+  ShieldCheckIcon,
+  SnowflakeIcon,
+  SunIcon,
+  UsersIcon,
   WhatsAppIcon,
 } from './components/Icons.jsx'
 import InquiryForm from './components/InquiryForm.jsx'
@@ -32,6 +41,7 @@ import {
 } from './data/trekCatalog.js'
 import TrekDetailPage from './pages/TrekDetailPage.jsx'
 import TrekListPage from './pages/TrekListPage.jsx'
+import { trackLeadClick } from './utils/leadTracker.js'
 import './App.css'
 import './theme.css'
 
@@ -153,6 +163,7 @@ const SEASON_GUIDES = [
     id: 'Winter',
     label: 'Winter',
     months: 'Dec – Feb',
+    Icon: SnowflakeIcon,
     headline: 'Crisp snow ridges & frozen alpine lakes',
     tip: 'Expect sub-zero nights, crunchy snow trails, and crystal-clear Garhwal panoramas.',
   },
@@ -160,6 +171,7 @@ const SEASON_GUIDES = [
     id: 'Spring',
     label: 'Spring',
     months: 'Mar – Apr',
+    Icon: FlowerIcon,
     headline: 'Blooming rhododendrons & lingering summit snow',
     tip: 'Ideal daytime temperatures with colourful oak forests and high mountain visibility.',
   },
@@ -167,6 +179,7 @@ const SEASON_GUIDES = [
     id: 'Summer',
     label: 'Summer',
     months: 'May – Jun',
+    Icon: SunIcon,
     headline: 'High crossover passes & glacier valleys open up',
     tip: 'Escape city heat across Spiti, Rupin Pass, and 14,000+ ft Himalayan amphitheatres.',
   },
@@ -174,6 +187,7 @@ const SEASON_GUIDES = [
     id: 'Monsoon',
     label: 'Monsoon',
     months: 'Jul – Aug',
+    Icon: CloudRainIcon,
     headline: 'Emerald meadows & rare Himalayan wildflowers',
     tip: 'Rain-shadow valleys like Kashmir Great Lakes, Hampta Pass, and Valley of Flowers shine.',
   },
@@ -181,6 +195,7 @@ const SEASON_GUIDES = [
     id: 'Autumn',
     label: 'Autumn',
     months: 'Sep – Nov',
+    Icon: LeafIcon,
     headline: 'Post-monsoon clarity & golden oak forests',
     tip: 'Sharpest sunrise views of Nanda Devi, Kanchenjunga, and clear starry night skies.',
   },
@@ -241,21 +256,25 @@ function HomePage({ treks, settings, faqs }) {
   const whyPillars = [
     {
       num: '01',
+      Icon: AwardIcon,
       title: 'Certified Local Leaders',
       text: 'NIM & HMI mountaineering-certified leaders and local mountain staff who know every pass and weather shift.',
     },
     {
       num: '02',
+      Icon: ShieldCheckIcon,
       title: 'Safety Without Shortcuts',
       text: 'Twice-daily SpO2 oximeter checks, portable oxygen cylinders, medical first aid, and gradual acclimatisation schedules.',
     },
     {
       num: '03',
+      Icon: UsersIcon,
       title: 'Small Groups (Max 14)',
       text: 'Unrushed trail pacing, twin-sharing alpine tents, and personal support ideal for solo travellers and first-timers.',
     },
     {
       num: '04',
+      Icon: LeafIcon,
       title: 'Eco-Friendly & Local First',
       text: 'Strict Leave-No-Trace camping, zero single-use plastics on trails, and partnerships with local Garhwal & Kullu families.',
     },
@@ -299,6 +318,12 @@ function HomePage({ treks, settings, faqs }) {
                 href={buildWhatsAppUrl("Hi! I'd like help choosing a Himalayan trek.")}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() =>
+                  trackLeadClick({
+                    action: 'whatsapp_click',
+                    source: 'Home Hero WhatsApp CTA',
+                  })
+                }
               >
                 <WhatsAppIcon className="icon-sm" />
                 <span>Talk to a Trip Expert</span>
@@ -308,6 +333,9 @@ function HomePage({ treks, settings, faqs }) {
 
           <HeroQuickSearch />
         </div>
+        <svg className="hero-ridge-divider" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 72V38l165-16 140 24 210-36 185 32 195-28 235 34 155-22 155 24v22H0Z" fill="#0F2622" />
+        </svg>
       </section>
 
       <StatsCounter />
@@ -397,19 +425,27 @@ function HomePage({ treks, settings, faqs }) {
           </div>
 
           <div className="season-tabs-row" role="tablist" aria-label="Filter expeditions by travel season">
-            {SEASON_GUIDES.map((season) => (
-              <button
-                key={season.id}
-                type="button"
-                role="tab"
-                aria-selected={activeSeason === season.id}
-                className={`season-tab-btn ${activeSeason === season.id ? 'is-active' : ''}`}
-                onClick={() => setActiveSeason(season.id)}
-              >
-                <strong>{season.label}</strong>
-                <span>{season.months}</span>
-              </button>
-            ))}
+            {SEASON_GUIDES.map((season) => {
+              const SeasonIcon = season.Icon
+              return (
+                <button
+                  key={season.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeSeason === season.id}
+                  className={`season-tab-btn ${activeSeason === season.id ? 'is-active' : ''}`}
+                  onClick={() => setActiveSeason(season.id)}
+                >
+                  <span className="season-tab-icon" aria-hidden="true">
+                    <SeasonIcon className="icon-sm" />
+                  </span>
+                  <div>
+                    <strong>{season.label}</strong>
+                    <span>{season.months}</span>
+                  </div>
+                </button>
+              )
+            })}
           </div>
 
           <div className="season-spotlight-banner">
@@ -442,6 +478,13 @@ function HomePage({ treks, settings, faqs }) {
               loading="lazy"
               decoding="async"
             />
+            <div className="why-media-floating-badge">
+              <CompassIcon className="icon-sm" />
+              <div>
+                <strong>Rishikesh &amp; Manali Bases</strong>
+                <span>1:6 certified staff ratio on every route</span>
+              </div>
+            </div>
           </div>
           <div className="why-home-copy">
             <p className="eyebrow">Why Choose Himalayan Trails</p>
@@ -450,13 +493,21 @@ function HomePage({ treks, settings, faqs }) {
               Every route is scouted in-season by our base teams in Rishikesh, Dehradun, and Manali so you can focus on the mountains.
             </p>
             <div className="why-pillars-grid">
-              {whyPillars.map((pillar) => (
-                <article className="why-pillar-card" key={pillar.num}>
-                  <span className="why-pillar-num">{pillar.num}</span>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.text}</p>
-                </article>
-              ))}
+              {whyPillars.map((pillar) => {
+                const PillarIcon = pillar.Icon
+                return (
+                  <article className="why-pillar-card" key={pillar.num}>
+                    <div className="why-pillar-top">
+                      <span className="why-pillar-icon" aria-hidden="true">
+                        <PillarIcon className="icon-sm" />
+                      </span>
+                      <span className="why-pillar-num">{pillar.num}</span>
+                    </div>
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.text}</p>
+                  </article>
+                )
+              })}
             </div>
             <div className="why-home-actions">
               <Button variant="secondary" size="md" to="/why-us">
@@ -465,6 +516,48 @@ function HomePage({ treks, settings, faqs }) {
               </Button>
               <Button variant="primary" size="md" to="/contact">
                 <span>Plan a Custom Group Trip</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section custom-trip-banner-section" aria-labelledby="custom-trip-heading">
+        <div className="container">
+          <div className="custom-trip-banner">
+            <div className="custom-trip-copy">
+              <p className="eyebrow eyebrow-light">Private &amp; Group Departures</p>
+              <h2 id="custom-trip-heading">Planning a friends, family, or college trek?</h2>
+              <p>
+                Get custom departure dates, dedicated mountain leaders, flexible pace, and curated homestays across Uttarakhand, Himachal &amp; Kashmir.
+              </p>
+              <div className="custom-trip-tags">
+                <span>Private Guides</span>
+                <span>Custom Dates</span>
+                <span>Group Discounts (6+)</span>
+                <span>Gear Rentals Included</span>
+              </div>
+            </div>
+            <div className="custom-trip-actions">
+              <Button variant="primary" size="lg" to="/contact">
+                <span>Request Custom Itinerary</span>
+                <ArrowRightIcon className="icon-xs" />
+              </Button>
+              <Button
+                variant="whatsapp"
+                size="lg"
+                href={buildWhatsAppUrl("Hi! I'd like to plan a private/custom group trek in the Himalayas.")}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() =>
+                  trackLeadClick({
+                    action: 'custom_trip_click',
+                    source: 'Custom Group Banner WhatsApp',
+                  })
+                }
+              >
+                <WhatsAppIcon className="icon-sm" />
+                <span>Chat for Group Rates</span>
               </Button>
             </div>
           </div>
@@ -772,6 +865,7 @@ function Admin() {
   const [treks, setTreks] = useState([])
   const [batches, setBatches] = useState([])
   const [inquiries, setInquiries] = useState([])
+  const [leadsMeta, setLeadsMeta] = useState({ leads: [], leadEmail: 'kunalsainisbr@gmail.com', smtpConfigured: false })
   const [settings, setSettings] = useState({})
   const [editing, setEditing] = useState(null)
   const [status, setStatus] = useState('')
@@ -793,11 +887,43 @@ function Admin() {
         setTreks(trekData)
       }
       if (tab === 'inquiries') setInquiries(await api('/api/admin/inquiries'))
+      if (tab === 'leads') setLeadsMeta(await api('/api/admin/leads'))
       if (tab === 'settings') setSettings(await api('/api/admin/settings'))
     } catch (err) {
       if (err.message.includes('Authentication')) logout()
     }
   }, [tab, logout])
+
+  async function downloadLeadsSheet(format) {
+    const token = localStorage.getItem('travel_token')
+    const res = await fetch(`/api/admin/leads/export?format=${format}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+    if (!res.ok) return
+    const blob = await res.blob()
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `himalayan-trails-leads.${format}`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+  }
+
+  async function sendTestLeadEmail() {
+    setStatus('Sending test email...')
+    try {
+      const res = await api('/api/admin/leads/test-email', { method: 'POST' })
+      setStatus(
+        res.sent
+          ? `Test email sent to ${res.recipient}!`
+          : `SMTP not active (${res.status}). Add your Gmail App Password to SMTP_PASS in .env to send live mail to ${res.recipient}.`
+      )
+    } catch (err) {
+      setStatus(err.message)
+    }
+  }
 
   useEffect(() => {
     void Promise.resolve().then(load)
@@ -844,7 +970,7 @@ function Admin() {
       <aside className="admin-sidebar">
         <a className="brand admin-brand" href="/"><span className="brand-mark">HT</span><span>Himalayan Trails</span></a>
         <nav>
-          {['dashboard', 'treks', 'batches', 'inquiries', 'settings'].map((item) => <button className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}>{item[0].toUpperCase() + item.slice(1)}</button>)}
+          {['dashboard', 'treks', 'batches', 'inquiries', 'leads', 'settings'].map((item) => <button className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}>{item === 'leads' ? 'Leads & Excel' : item[0].toUpperCase() + item.slice(1)}</button>)}
         </nav>
         <button className="logout-button" onClick={logout}>Sign out</button>
       </aside>
@@ -901,6 +1027,44 @@ function Admin() {
         {tab === 'batches' && <BatchAdmin batches={batches} treks={treks} onReload={async () => setBatches(await api('/api/admin/batches'))} />}
         {tab === 'inquiries' && (
           <div className="admin-panel"><table><thead><tr><th>Inquiry</th><th>Customer</th><th>Trek</th><th>Travellers</th><th>Status</th></tr></thead><tbody>{inquiries.map((item) => <tr key={item.id}><td><strong>{item.inquiry_no}</strong><small>{item.created_at}</small></td><td>{item.name}<small>{item.phone}</small></td><td>{item.trek_name || 'General'}</td><td>{item.travelers}</td><td><select className="status-select" value={item.status} onChange={(e) => updateInquiry(item, e.target.value)}>{['New','Contacted','Follow-up','Interested','Booking Pending','Confirmed','Cancelled','Closed'].map((value) => <option key={value}>{value}</option>)}</select></td></tr>)}</tbody></table>{!inquiries.length && <div className="empty-state"><p>No inquiries yet.</p></div>}</div>
+        )}
+        {tab === 'leads' && (
+          <div className="admin-panel">
+            <div className="admin-toolbar" style={{ flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
+              <div>
+                <strong>Lead Email: {leadsMeta.leadEmail}</strong>
+                <small style={{ display: 'block', color: 'var(--color-muted)' }}>
+                  SMTP: {leadsMeta.smtpConfigured ? 'Configured & Live' : 'Set SMTP_PASS in .env to enable live Gmail sending'} · Excel file: data/leads.xlsx
+                </small>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                <button className="button" type="button" onClick={() => downloadLeadsSheet('xlsx')}>Download Excel (.xlsx)</button>
+                <button className="table-action" type="button" onClick={() => downloadLeadsSheet('csv')}>Download CSV</button>
+                <button className="table-action" type="button" onClick={sendTestLeadEmail}>Send Test Email</button>
+              </div>
+            </div>
+            {status && <p className="form-status" style={{ marginBottom: '14px' }}>{status}</p>}
+            {leadsMeta.leads?.length ? (
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Type / Action</th><th>Contact</th><th>Trek / Source</th><th>Email Alert</th></tr>
+                </thead>
+                <tbody>
+                  {leadsMeta.leads.map((lead) => (
+                    <tr key={lead.leadId + lead.createdAt}>
+                      <td><strong>{lead.leadId}</strong><small>{new Date(lead.createdAt).toLocaleString('en-IN')}</small></td>
+                      <td><span className="status-badge">{lead.type}</span><small>{lead.action || 'submit'}</small></td>
+                      <td>{lead.name || lead.email || 'Visitor'}<small>{lead.phone || lead.email || lead.page}</small></td>
+                      <td>{lead.trekName || 'General'}<small>{lead.source}</small></td>
+                      <td><small>{lead.emailStatus}</small></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <div className="empty-state"><p>No leads or clicks recorded yet.</p></div>
+            )}
+          </div>
         )}
         {tab === 'settings' && (
           <form className="admin-panel settings-form" onSubmit={saveSettings}>

@@ -171,3 +171,67 @@ export function ShieldCheckIcon({ className = '' }) {
     </svg>
   )
 }
+
+export function BrandLogoMark({ className = '' }) {
+  return (
+    <svg className={className} aria-hidden="true" viewBox="0 0 32 32" fill="none">
+      <circle cx="22.5" cy="8.5" r="3" fill="#F6BE84" />
+      <path d="M3 24 11.5 9.5l5.3 8.2 3.7-5.2L29 24H3Z" fill="currentColor" fillOpacity="0.95" />
+      <path d="m8.2 15.1 3.3 2.1 2.9-2.7" stroke="#E26D2D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export function SnowflakeIcon({ className = '' }) {
+  return (
+    <svg className={className} aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9 4l3 2.5L15 4M9 20l3-2.5 3 2.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export function SunIcon({ className = '' }) {
+  return (
+    <svg className={className} aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function CloudRainIcon({ className = '' }) {
+  return (
+    <svg className={className} aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <path d="M6.5 16.5A4.5 4.5 0 0 1 7 7.6a5.5 5.5 0 0 1 10.6 1.6 3.8 3.8 0 0 1 .4 7.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M9 19.5 8 21.5M13 19.5l-1 2M17 19.5l-1 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function LeafIcon({ className = '' }) {
+  return (
+    <svg className={className} aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <path d="M20 4C11 4 5 9.5 5 16.5c0 1.4.4 2.5.4 2.5s1.1.4 2.5.4C15 19.4 20 13 20 4Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M5 19c4-4 8-7.5 12-10.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function FlowerIcon({ className = '' }) {
+  return (
+    <svg className={className} aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 4.5a2.5 2.5 0 0 1 2.2 3.7M19.5 12a2.5 2.5 0 0 1-3.7 2.2M12 19.5a2.5 2.5 0 0 1-2.2-3.7M4.5 12a2.5 2.5 0 0 1 3.7-2.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <path d="M17.3 6.7a2.5 2.5 0 0 1-1.5 4M17.3 17.3a2.5 2.5 0 0 1-4-1.5M6.7 17.3a2.5 2.5 0 0 1 1.5-4M6.7 6.7a2.5 2.5 0 0 1 4 1.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function AwardIcon({ className = '' }) {
+  return (
+    <svg className={className} aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M9 13.8 7.5 21l4.5-2.2 4.5 2.2-1.5-7.2" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+    </svg>
+  )
+}

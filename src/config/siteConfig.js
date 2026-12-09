@@ -12,8 +12,8 @@ export const siteConfig = {
   // TODO: Replace with your real WhatsApp number (digits only with country code, e.g. 919876543210)
   whatsappNumber: '91XXXXXXXXXX',
 
-  // TODO: Replace with your real contact email address
-  email: 'info@example.com',
+  // Lead & contact email address
+  email: 'kunalsainisbr@gmail.com',
 
   // TODO: Replace with your real base office address
   address: 'TODO: Himalayan Trails Base Office, Tapovan, Rishikesh, Uttarakhand 249192',
