@@ -1,0 +1,978 @@
+[
+  {
+    "id": 1,
+    "name": "Kuari Pass Trek",
+    "slug": "kuari-pass-trek",
+    "short_description": "Walk Lord Curzon's classic winter ridge beneath Nanda Devi, Dronagiri, and Kamet through ancient oak forests.",
+    "full_description": "Walk beneath towering Himalayan peaks on the classic Kuari Pass route. This 6-day trek combines oak and rhododendron forests, wide alpine campsites like Gulling and Khullara, traditional Garhwali villages, and a memorable summit ridge facing India's second-highest peak, Nanda Devi.",
+    "destination": "Uttarakhand",
+    "starting_point": "Rishikesh",
+    "category": "Winter Trek",
+    "difficulty": "Easy to Moderate",
+    "nights": 5,
+    "days": 6,
+    "altitude": "12,516 ft",
+    "temperature": "+5°C to -5°C",
+    "best_season": "Nov to Apr",
+    "seasonTags": ["Winter", "Spring", "Autumn"],
+    "price_mode": "fixed",
+    "price": 9999,
+    "gst_percent": 5,
+    "imageKey": "himalayan-valley",
+    "galleryKeys": ["himalayan-valley", "snowy-peaks", "mountain-village", "rishikesh-river"],
+    "status": "published",
+    "featured": true,
+    "display_order": 1,
+    "rating": 4.9,
+    "reviewCount": 148,
+    "availableSeats": 9,
+    "fitnessRequired": "Jog 4.5 km in 35 minutes or brisk-walk 6 km comfortably at least 3 weeks prior.",
+    "thingsToCarry": [
+      "High-ankle waterproof trekking shoes with good grip",
+      "45–55L rucksack with rain cover + 20L daypack",
+      "3-layer clothing: thermal base, fleece jacket, padded down jacket (-5°C)",
+      "2 pairs of quick-dry trek pants and 3 warm woollen socks",
+      "UV-400 polarized sunglasses, woollen cap, balaclava & waterproof gloves",
+      "Headlamp with spare batteries, two 1L reusable water bottles & personal medical kit"
+    ],
+    "itinerary": [
+      {
+        "id": 101,
+        "day_number": 1,
+        "title": "Rishikesh to Joshimath",
+        "route": "Rishikesh – Joshimath",
+        "description": "Scenic mountain drive along the Alaknanda and Bhagirathi river confluences (Devprayag, Rudraprayag, Karnaprayag) to reach Joshimath by evening.",
+        "altitude": "6,150 ft",
+        "trek_distance": "",
+        "trek_duration": "",
+        "drive_distance": "260 km",
+        "drive_duration": "9 hours",
+        "meals": "Dinner",
+        "accommodation": "Guesthouse (double/triple sharing)"
+      },
+      {
+        "id": 102,
+        "day_number": 2,
+        "title": "Dhak to Gulling Campsite",
+        "route": "Joshimath – Dhak – Gulling Top",
+        "description": "Short drive to Dhak road-head followed by a steady climb past Tugasi village and terraced farms into oak clearings at Gulling.",
+        "altitude": "9,600 ft",
+        "trek_distance": "5 km",
+        "trek_duration": "4 hours",
+        "drive_distance": "12 km",
+        "drive_duration": "30 mins",
+        "meals": "Breakfast, Lunch, Snacks & Dinner",
+        "accommodation": "Alpine dome tents (twin sharing)"
+      },
+      {
+        "id": 103,
+        "day_number": 3,
+        "title": "Gulling to Khullara Campsite",
+        "route": "Gulling Top – Khullara",
+        "description": "Ascend gently through dense rhododendron and oak forests until the treeline opens up to the expansive Khullara meadow.",
+        "altitude": "11,070 ft",
+        "trek_distance": "6 km",
+        "trek_duration": "5 hours",
+        "drive_distance": "",
+        "drive_duration": "",
+        "meals": "Breakfast, Lunch, Snacks & Dinner",
+        "accommodation": "Alpine dome tents (twin sharing)"
+      },
+      {
+        "id": 104,
+        "day_number": 4,
+        "title": "Kuari Pass Summit & Return",
+        "route": "Khullara – Jhandi Top – Kuari Pass – Khullara",
+        "description": "Early alpine start up to Jhandi Top and the Kuari Pass ridge for 270-degree views of Nanda Devi, Hathi-Ghoda, and Chaukhamba.",
+        "altitude": "12,516 ft",
+        "trek_distance": "9 km",
+        "trek_duration": "7 hours",
+        "drive_distance": "",
+        "drive_duration": "",
+        "meals": "Breakfast, Packed Lunch, Snacks & Dinner",
+        "accommodation": "Alpine dome tents (twin sharing)"
+      },
+      {
+        "id": 105,
+        "day_number": 5,
+        "title": "Khullara to Joshimath via Dhak",
+        "route": "Khullara – Dhak – Joshimath",
+        "description": "Retrace the scenic ridge down through Gulling to Dhak road-head and drive back to Joshimath for a hot shower and celebratory dinner.",
+        "altitude": "6,150 ft",
+        "trek_distance": "8 km",
+        "trek_duration": "5 hours",
+        "drive_distance": "12 km",
+        "drive_duration": "30 mins",
+        "meals": "Breakfast, Lunch & Dinner",
+        "accommodation": "Guesthouse (double/triple sharing)"
+      },
+      {
+        "id": 106,
+        "day_number": 6,
+        "title": "Joshimath to Rishikesh",
+        "route": "Joshimath – Rishikesh",
+        "description": "Morning departure after breakfast, arriving in Rishikesh around 5:30 PM.",
+        "altitude": "1,220 ft",
+        "trek_distance": "",
+        "trek_duration": "",
+        "drive_distance": "260 km",
+        "drive_duration": "9 hours",
+        "meals": "Breakfast",
+        "accommodation": "Trip ends at Rishikesh"
+      }
+    ],
+    "inclusions": [
+      "Guesthouse accommodation on Day 1 and Day 5, Alpine dome tents on Days 2–4",
+      "All nutritious vegetarian meals from Day 1 dinner to Day 6 breakfast",
+      "Certified Trek Leader, local mountain guides, and kitchen crew",
+      "Microspikes, gaiters, sleeping bags (-10°C), sleeping mats & dining tent",
+      "Forest permits, camping fees, portable oxygen & medical first-aid kit",
+      "Shared transport from Rishikesh to Joshimath and back"
+    ],
+    "exclusions": [
+      "5% GST",
+      "Personal trekking gear (shoes, poles, jackets) & travel insurance",
+      "Bottled water, beverages, and off-trail meals during transit",
+      "Mule/porter charges for personal backpack offloading"
+    ],
+    "policies": [
+      "Carry original government photo ID and a valid medical certificate.",
+      "Route or schedule may adapt for snow or road safety."
+    ],
+    "batches": [
+      { "id": 1001, "departure_date": "2027-01-09", "return_date": "2027-01-14", "total_seats": 12, "booked_seats": 8, "price": 9999, "status": "Filling Fast", "notes": "Peak snow batch" },
+      { "id": 1002, "departure_date": "2027-02-06", "return_date": "2027-02-11", "total_seats": 12, "booked_seats": 5, "price": 9999, "status": "Open", "notes": "Winter batch" }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Kedarkantha Trek",
+    "slug": "kedarkantha-trek",
+    "short_description": "India's iconic winter summit trek with pine-framed campsites, Juda Ka Talab frozen lake, and 360° sunrise views.",
+    "full_description": "Starting from the charming wooden village of Sankri, Kedarkantha is the quintessential Himalayan winter trek. Camp beside the frozen Juda Ka Talab, walk up snow-laden pine ridges, and summit at sunrise with panoramic views of Swargarohini, Bandarpoonch, and Black Peak.",
+    "destination": "Uttarakhand",
+    "starting_point": "Dehradun",
+    "category": "Winter Summit",
+    "difficulty": "Easy to Moderate",
+    "nights": 4,
+    "days": 5,
+    "altitude": "12,500 ft",
+    "temperature": "+4°C to -8°C",
+    "best_season": "Dec to Apr",
+    "seasonTags": ["Winter", "Spring"],
+    "price_mode": "fixed",
+    "price": 8499,
+    "gst_percent": 5,
+    "imageKey": "snowy-peaks",
+    "galleryKeys": ["snowy-peaks", "mountain-village", "himalayan-valley", "rishikesh-river"],
+    "status": "published",
+    "featured": true,
+    "display_order": 2,
+    "rating": 4.9,
+    "reviewCount": 215,
+    "availableSeats": 7,
+    "fitnessRequired": "Walk 5 km comfortably and complete 15 minutes of stair climbing daily for 2 weeks before the trek.",
+    "thingsToCarry": [
+      "Waterproof ankle-support trekking shoes",
+      "Heavy down jacket, fleece mid-layer & thermal base layers",
+      "Waterproof snow gloves, woollen cap & neck gaiter",
+      "Sunglasses (mandatory for snow glare), sunscreen & lip balm",
+      "Headlamp for the 3:00 AM summit push"
+    ],
+    "itinerary": [
+      {
+        "id": 201,
+        "day_number": 1,
+        "title": "Dehradun to Sankri",
+        "route": "Dehradun – Mussoorie – Purola – Sankri",
+        "description": "Drive through the Tons river valley and Govind Wildlife Sanctuary to Sankri base village.",
+        "altitude": "6,400 ft",
+        "trek_distance": "",
+        "trek_duration": "",
+        "drive_distance": "200 km",
+        "drive_duration": "8 hours",
+        "meals": "Dinner",
+        "accommodation": "Homestay / Guesthouse"
+      },
+      {
+        "id": 202,
+        "day_number": 2,
+        "title": "Sankri to Juda Ka Talab",
+        "route": "Sankri – Saud – Juda Ka Talab",
+        "description": "Gradual forest climb through maple and pine groves to the iconic high-altitude lake campsite.",
+        "altitude": "9,100 ft",
+        "trek_distance": "4 km",
+        "trek_duration": "4 hours",
+        "drive_distance": "",
+        "drive_duration": "",
+        "meals": "Breakfast, Lunch, Snacks & Dinner",
+        "accommodation": "Alpine dome tents"
+      },
+      {
+        "id": 203,
+        "day_number": 3,
+        "title": "Juda Ka Talab to Kedarkantha Base Camp",
+        "route": "Juda Ka Talab – KK Base",
+        "description": "Short scenic walk across open snow meadows with sweeping views of Swargarohini peaks.",
+        "altitude": "11,250 ft",
+        "trek_distance": "4 km",
+        "trek_duration": "3 hours",
+        "drive_distance": "",
+        "drive_duration": "",
+        "meals": "Breakfast, Lunch, Snacks & Dinner",
+        "accommodation": "Alpine dome tents"
+      },
+      {
+        "id": 204,
+        "day_number": 4,
+        "title": "Kedarkantha Summit & Descend to Hargaon",
+        "route": "KK Base – Summit – Hargaon",
+        "description": "Pre-dawn summit push under starlight to watch sunrise over 13 Himalayan peaks, then descend to Hargaon.",
+        "altitude": "12,500 ft",
+        "trek_distance": "6 km",
+        "trek_duration": "6.5 hours",
+        "drive_distance": "",
+        "drive_duration": "",
+        "meals": "Breakfast, Packed Lunch, Snacks & Dinner",
+        "accommodation": "Alpine dome tents"
+      },
+      {
+        "id": 205,
+        "day_number": 5,
+        "title": "Hargaon to Sankri & Drive to Dehradun",
+        "route": "Hargaon – Sankri – Dehradun",
+        "description": "Descend through pine trails to Sankri and drive back to Dehradun by late evening.",
+        "altitude": "2,100 ft",
+        "trek_distance": "4 km",
+        "trek_duration": "2.5 hours",
+        "drive_distance": "200 km",
+        "drive_duration": "8 hours",
+        "meals": "Breakfast",
+        "accommodation": "Trip ends at Dehradun"
+      }
+    ],
+    "inclusions": [
+      "Homestay at Sankri + alpine tent camping on trail",
+      "All veg meals on the trek + forest entry permits",
+      "Microspikes, gaiters, sleeping bags & certified trek team",
+      "Dehradun to Sankri round-trip transport"
+    ],
+    "exclusions": [
+      "5% GST & personal travel insurance",
+      "Personal gear rentals & backpack offloading"
+    ],
+    "policies": [
+      "Headlamp is mandatory for summit morning.",
+      "Original ID proof required at Govind Wildlife Sanctuary checkpost."
+    ],
+    "batches": [
+      { "id": 2001, "departure_date": "2027-01-16", "return_date": "2027-01-20", "total_seats": 14, "booked_seats": 10, "price": 8499, "status": "Filling Fast", "notes": "Snow summit batch" },
+      { "id": 2002, "departure_date": "2027-02-13", "return_date": "2027-02-17", "total_seats": 14, "booked_seats": 4, "price": 8499, "status": "Open", "notes": "Weekend friendly" }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Valley of Flowers Trek",
+    "slug": "valley-of-flowers-trek",
+    "short_description": "UNESCO World Heritage alpine valley bursting with hundreds of wild Himalayan blooms and glacial waterfalls.",
+    "full_description": "Each monsoon, the Valley of Flowers transforms into a living botanical tapestry surrounded by snowy Garhwal peaks. Combine vibrant meadow walks with a steep spiritual ascent to Hemkund Sahib at 14,107 ft.",
+    "destination": "Uttarakhand",
+    "starting_point": "Rishikesh",
+    "category": "Monsoon & Heritage",
+    "difficulty": "Easy to Moderate",
+    "nights": 5,
+    "days": 6,
+    "altitude": "14,400 ft",
+    "temperature": "+14°C to +4°C",
+    "best_season": "Jul to Sep",
+    "seasonTags": ["Monsoon", "Summer"],
+    "price_mode": "fixed",
+    "price": 11499,
+    "gst_percent": 5,
+    "imageKey": "himalayan-river",
+    "galleryKeys": ["himalayan-river", "himalayan-valley", "mountain-village", "rishikesh-town"],
+    "status": "published",
+    "featured": true,
+    "display_order": 3,
+    "rating": 4.8,
+    "reviewCount": 132,
+    "availableSeats": 11,
+    "fitnessRequired": "Good cardiovascular stamina for consecutive uphill days up to 14,107 ft; 5 km jog in 38 mins recommended.",
+    "thingsToCarry": [
+      "Waterproof poncho and quick-dry outer shell (monsoon essential)",
+      "Waterproof hiking boots with deep lugs",
+      "Dry bags or waterproof pack liner for electronics and clothes",
+      "Trekking pole for steep stone steps to Hemkund Sahib"
+    ],
+    "itinerary": [
+      { "id": 301, "day_number": 1, "title": "Rishikesh to Joshimath", "route": "Rishikesh – Joshimath", "description": "Full-day mountain drive along sacred river valleys.", "altitude": "6,150 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "260 km", "drive_duration": "9 hours", "meals": "Dinner", "accommodation": "Hotel / Guesthouse" },
+      { "id": 302, "day_number": 2, "title": "Govindghat to Ghangaria", "route": "Joshimath – Govindghat – Ghangaria", "description": "Drive to Pulna and trek alongside the roaring Pushpawati river to Ghangaria base.", "altitude": "9,600 ft", "trek_distance": "9 km", "trek_duration": "5 hours", "drive_distance": "24 km", "drive_duration": "1 hour", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Mountain Lodge" },
+      { "id": 303, "day_number": 3, "title": "Explore Valley of Flowers", "route": "Ghangaria – Valley of Flowers – Ghangaria", "description": "Enter the UNESCO national park to explore blooming alpine meadows, rare blue poppies, and cascading streams.", "altitude": "11,500 ft", "trek_distance": "10 km", "trek_duration": "6 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Mountain Lodge" },
+      { "id": 304, "day_number": 4, "title": "Hemkund Sahib Ascent", "route": "Ghangaria – Hemkund Sahib – Ghangaria", "description": "Steep climb to the glacial lake and Gurudwara at 14,107 ft framed by seven snowy peaks.", "altitude": "14,107 ft", "trek_distance": "12 km", "trek_duration": "7 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Mountain Lodge" },
+      { "id": 305, "day_number": 5, "title": "Ghangaria to Joshimath", "route": "Ghangaria – Govindghat – Joshimath", "description": "Easy downhill walk to Pulna and transfer to Joshimath.", "altitude": "6,150 ft", "trek_distance": "9 km", "trek_duration": "4 hours", "drive_distance": "24 km", "drive_duration": "1 hour", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Hotel / Guesthouse" },
+      { "id": 306, "day_number": 6, "title": "Joshimath to Rishikesh", "route": "Joshimath – Rishikesh", "description": "Return drive to Rishikesh.", "altitude": "1,220 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "260 km", "drive_duration": "9 hours", "meals": "Breakfast", "accommodation": "Trip ends at Rishikesh" }
+    ],
+    "inclusions": [
+      "Clean lodge/hotel stays throughout (no camping inside the park)",
+      "National Park entry permits, all veg meals, and certified trek leader",
+      "Transport from Rishikesh to Govindghat and return"
+    ],
+    "exclusions": [
+      "5% GST, pony/chopper rides, and personal expenses"
+    ],
+    "policies": [
+      "No overnight camping is permitted inside Valley of Flowers National Park."
+    ],
+    "batches": [
+      { "id": 3001, "departure_date": "2027-07-18", "return_date": "2027-07-23", "total_seats": 14, "booked_seats": 5, "price": 11499, "status": "Open", "notes": "Early bloom batch" },
+      { "id": 3002, "departure_date": "2027-08-08", "return_date": "2027-08-13", "total_seats": 14, "booked_seats": 9, "price": 11499, "status": "Filling Fast", "notes": "Peak flower bloom" }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Hampta Pass Trek",
+    "slug": "hampta-pass-trek",
+    "short_description": "Dramatic crossover from lush Kullu pine valleys over a 14,100 ft pass into the stark desert of Lahaul & Chandratal.",
+    "full_description": "Few Himalayan treks deliver as dramatic a landscape contrast as Hampta Pass. Cross emerald meadows and river streams from Manali, ascend the snowy pass ridge at 14,100 ft, descend into barren Spiti-Lahaul terrain, and drive out to the crescent-shaped Chandratal Lake.",
+    "destination": "Himachal Pradesh",
+    "starting_point": "Manali",
+    "category": "Crossover Pass",
+    "difficulty": "Moderate",
+    "nights": 4,
+    "days": 5,
+    "altitude": "14,100 ft",
+    "temperature": "+10°C to -2°C",
+    "best_season": "Jun to Oct",
+    "seasonTags": ["Summer", "Monsoon", "Autumn"],
+    "price_mode": "fixed",
+    "price": 10999,
+    "gst_percent": 5,
+    "imageKey": "mountain-village",
+    "galleryKeys": ["mountain-village", "snowy-peaks", "himalayan-river", "himalayan-valley"],
+    "status": "published",
+    "featured": false,
+    "display_order": 4,
+    "rating": 4.8,
+    "reviewCount": 164,
+    "availableSeats": 8,
+    "fitnessRequired": "Ability to hike 6–7 hours with steep boulder sections and river crossings; 5 km run in 35 mins.",
+    "thingsToCarry": [
+      "Sturdy high-ankle boots + lightweight sandals for icy river crossings",
+      "Rain jacket, warm fleece, thermal innerwear & windproof outer",
+      "Trekking pole, sunglasses, cap & waterproof pack cover"
+    ],
+    "itinerary": [
+      { "id": 401, "day_number": 1, "title": "Manali to Jobra & Trek to Chika", "route": "Manali – Jobra – Chika", "description": "Drive 40 hairpin bends to Jobra and follow the Rani Nallah through maple forests to Chika.", "altitude": "10,100 ft", "trek_distance": "3 km", "trek_duration": "2.5 hours", "drive_distance": "18 km", "drive_duration": "1.5 hours", "meals": "Lunch, Snacks & Dinner", "accommodation": "Alpine dome tents" },
+      { "id": 402, "day_number": 2, "title": "Chika to Balu Ka Ghera", "route": "Chika – Jwara – Balu Ka Ghera", "description": "Cross boulder fields, waterfalls, and glacial streams beneath towering Indrasan ridges.", "altitude": "11,900 ft", "trek_distance": "8 km", "trek_duration": "5.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch, Snacks & Dinner", "accommodation": "Alpine dome tents" },
+      { "id": 403, "day_number": 3, "title": "Cross Hampta Pass to Shea Goru", "route": "Balu Ka Ghera – Hampta Pass – Shea Goru", "description": "Ascend to 14,100 ft pass with sweeping Lahaul views and descend steep scree/snow to Shea Goru.", "altitude": "14,100 ft", "trek_distance": "9 km", "trek_duration": "7.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch, Snacks & Dinner", "accommodation": "Alpine dome tents" },
+      { "id": 404, "day_number": 4, "title": "Shea Goru to Chatru & Chandratal Excursion", "route": "Shea Goru – Chatru – Chandratal – Chatru", "description": "Cross the freezing Chandra stream to Chatru and drive to crescent-shaped Chandratal Lake (road permitting).", "altitude": "14,000 ft", "trek_distance": "6 km", "trek_duration": "3.5 hours", "drive_distance": "75 km", "drive_duration": "4 hours", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine dome tents at Chatru" },
+      { "id": 405, "day_number": 5, "title": "Chatru to Manali via Atal Tunnel", "route": "Chatru – Atal Tunnel – Manali", "description": "Return through the scenic Lahaul valley and Atal Tunnel to Manali by noon.", "altitude": "6,725 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "85 km", "drive_duration": "3.5 hours", "meals": "Breakfast", "accommodation": "Trip ends at Manali" }
+    ],
+    "inclusions": [
+      "All alpine camping stays, veg trail meals, forest & camping permits",
+      "Certified mountain guides, safety ropes, first aid & oxygen",
+      "Manali – Jobra and Chatru – Chandratal – Manali transfers"
+    ],
+    "exclusions": [
+      "5% GST, personal gear & stay in Manali"
+    ],
+    "policies": [
+      "Chandratal Lake visit is subject to BRO road clearance."
+    ],
+    "batches": [
+      { "id": 4001, "departure_date": "2027-06-19", "return_date": "2027-06-23", "total_seats": 12, "booked_seats": 6, "price": 10999, "status": "Open", "notes": "Early summer snow bridges" },
+      { "id": 4002, "departure_date": "2027-07-10", "return_date": "2027-07-14", "total_seats": 12, "booked_seats": 4, "price": 10999, "status": "Open", "notes": "Green valley crossover" }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Roopkund Trek",
+    "slug": "roopkund-trek",
+    "short_description": "High-altitude expedition across Ali and Bedni Bugyal meadows up to the glacial Mystery Lake at 15,755 ft.",
+    "full_description": "Roopkund is one of India's grandest high-altitude treks. Traverse sprawling high-altitude grasslands at Ali and Bedni Bugyal with close-up views of Trishul and Nanda Ghunti before ascending rocky moraines to the legendary glacial lake.",
+    "destination": "Uttarakhand",
+    "starting_point": "Kathgodam",
+    "category": "High Altitude",
+    "difficulty": "Difficult",
+    "nights": 7,
+    "days": 8,
+    "altitude": "15,755 ft",
+    "temperature": "+6°C to -10°C",
+    "best_season": "May–Jun & Sep–Oct",
+    "seasonTags": ["Summer", "Autumn"],
+    "price_mode": "fixed",
+    "price": 16999,
+    "gst_percent": 5,
+    "imageKey": "snowy-peaks",
+    "galleryKeys": ["snowy-peaks", "himalayan-valley", "mountain-village", "himalayan-river"],
+    "status": "published",
+    "featured": false,
+    "display_order": 5,
+    "rating": 4.7,
+    "reviewCount": 89,
+    "availableSeats": 6,
+    "fitnessRequired": "High endurance required: 5 km run under 30 mins and prior high-altitude trekking experience recommended.",
+    "thingsToCarry": [
+      "Technical high-ankle trekking boots & gaiters",
+      "Down jacket (-10°C rated), thermal layers & windproof hardshell",
+      "Trekking poles (mandatory), headlamp & insulated water bottle"
+    ],
+    "itinerary": [
+      { "id": 501, "day_number": 1, "title": "Kathgodam to Lohajung", "route": "Kathgodam – Lohajung", "description": "Full-day drive through Kumaon hills to Lohajung base camp.", "altitude": "7,600 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "210 km", "drive_duration": "9 hours", "meals": "Dinner", "accommodation": "Guesthouse" },
+      { "id": 502, "day_number": 2, "title": "Lohajung to Didna Village", "route": "Lohajung – Didna", "description": "Descend to Neel Ganga bridge and climb steadily to Didna hamlet.", "altitude": "8,045 ft", "trek_distance": "7 km", "trek_duration": "5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Homestay / Tents" },
+      { "id": 503, "day_number": 3, "title": "Didna to Ali Bugyal", "route": "Didna – Tolpani – Ali Bugyal", "description": "Steep climb through oak forests onto the vast rolling carpet of Ali Bugyal.", "altitude": "11,320 ft", "trek_distance": "10 km", "trek_duration": "6.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine dome tents" },
+      { "id": 504, "day_number": 4, "title": "Ali Bugyal to Patar Nachauni via Bedni", "route": "Ali Bugyal – Bedni Bugyal – Patar Nachauni", "description": "Ridge walk past Bedni Kund with Trishul massif towering overhead.", "altitude": "12,818 ft", "trek_distance": "8 km", "trek_duration": "5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine dome tents" },
+      { "id": 505, "day_number": 5, "title": "Patar Nachauni to Bhagwabasa", "route": "Patar Nachauni – Kalu Vinayak – Bhagwabasa", "description": "Steep ascent past Kalu Vinayak shrine into high alpine moraines.", "altitude": "14,117 ft", "trek_distance": "5 km", "trek_duration": "4.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine dome tents" },
+      { "id": 506, "day_number": 6, "title": "Bhagwabasa to Roopkund & Back to Bedni", "route": "Bhagwabasa – Roopkund – Bedni Bugyal", "description": "Dawn push to Roopkund lake (15,755 ft) and long scenic descent to Bedni.", "altitude": "15,755 ft", "trek_distance": "13 km", "trek_duration": "8 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Alpine dome tents" },
+      { "id": 507, "day_number": 7, "title": "Bedni Bugyal to Wan & Lohajung", "route": "Bedni – Wan – Lohajung", "description": "Descend via Ghairoli Patal and Wan village road-head.", "altitude": "7,600 ft", "trek_distance": "11 km", "trek_duration": "5.5 hours", "drive_distance": "15 km", "drive_duration": "1 hour", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Guesthouse" },
+      { "id": 508, "day_number": 8, "title": "Lohajung to Kathgodam", "route": "Lohajung – Kathgodam", "description": "Return drive to Kathgodam railway station.", "altitude": "1,490 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "210 km", "drive_duration": "9 hours", "meals": "Breakfast", "accommodation": "Trip ends at Kathgodam" }
+    ],
+    "inclusions": [
+      "All guesthouse and tented stays, meals, permits & technical equipment",
+      "NIM-certified expedition leader, oxygen cylinders & Gamow bag/first aid",
+      "Kathgodam round-trip surface transfers"
+    ],
+    "exclusions": [
+      "5% GST, personal gear & mandatory high-altitude insurance"
+    ],
+    "policies": [
+      "Strict medical fitness & prior trek verification applies."
+    ],
+    "batches": [
+      { "id": 5001, "departure_date": "2027-05-22", "return_date": "2027-05-29", "total_seats": 10, "booked_seats": 6, "price": 16999, "status": "Open", "notes": "Spring expedition" }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Triund Trek",
+    "slug": "triund-trek",
+    "short_description": "Weekend-friendly Dhauladhar ridge hike above McLeodganj with dramatic Kangra valley sunsets and starlit camping.",
+    "full_description": "Perched at 9,350 ft directly below the towering Dhauladhar wall, Triund is the ultimate 2-day Himalayan getaway. Ascend oak and deodar switchbacks from Galu Devi temple, catch golden-hour light over Kangra Valley, and camp under bright mountain skies.",
+    "destination": "Himachal Pradesh",
+    "starting_point": "McLeodganj",
+    "category": "Weekend Trek",
+    "difficulty": "Easy",
+    "nights": 1,
+    "days": 2,
+    "altitude": "9,350 ft",
+    "temperature": "+15°C to +4°C",
+    "best_season": "Mar–Jun & Sep–Dec",
+    "seasonTags": ["Spring", "Summer", "Autumn", "Winter"],
+    "price_mode": "fixed",
+    "price": 2499,
+    "gst_percent": 5,
+    "imageKey": "rishikesh-town",
+    "galleryKeys": ["rishikesh-town", "himalayan-valley", "snowy-peaks", "mountain-village"],
+    "status": "published",
+    "featured": false,
+    "display_order": 6,
+    "rating": 4.8,
+    "reviewCount": 310,
+    "availableSeats": 12,
+    "fitnessRequired": "Beginner friendly; basic stamina for a 4-hour uphill forest trail.",
+    "thingsToCarry": [
+      "Comfortable sports or trekking shoes",
+      "Light fleece/windcheater, 2L water & headlamp",
+      "Small 25L daypack and valid photo ID"
+    ],
+    "itinerary": [
+      { "id": 601, "day_number": 1, "title": "McLeodganj to Triund Ridge", "route": "Galu Devi – Magic View – Triund Top", "description": "Gradual forest ascent with chai stops to the dramatic Dhauladhar cliffside campsite.", "altitude": "9,350 ft", "trek_distance": "6 km", "trek_duration": "4 hours", "drive_distance": "4 km", "drive_duration": "20 mins", "meals": "Snacks & Dinner", "accommodation": "Alpine tents at Triund/Leta" },
+      { "id": 602, "day_number": 2, "title": "Sunrise Ridge Walk & Return", "route": "Triund – McLeodganj", "description": "Watch dawn hit the Dhauladhar crest and descend to McLeodganj by afternoon.", "altitude": "6,831 ft", "trek_distance": "6 km", "trek_duration": "3 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast", "accommodation": "Trip ends at McLeodganj" }
+    ],
+    "inclusions": [
+      "Twin-sharing tent stay, sleeping bag & mat",
+      "Dinner, morning tea & hot breakfast",
+      "Local guide, permits & first-aid kit"
+    ],
+    "exclusions": [
+      "5% GST & personal travel to McLeodganj"
+    ],
+    "policies": [
+      "Plastic-free trail: carry back all wrappers."
+    ],
+    "batches": [
+      { "id": 6001, "departure_date": "2027-03-06", "return_date": "2027-03-07", "total_seats": 16, "booked_seats": 4, "price": 2499, "status": "Open", "notes": "Every Friday & Saturday" }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Har Ki Dun Trek",
+    "slug": "har-ki-dun-trek",
+    "short_description": "Ancient cradle-shaped valley of wooden villages, terraced fields, and towering Swargarohini peaks.",
+    "full_description": "Walk the legendary Pandava trail through Govind National Park. Har Ki Dun pairs timeless wooden Garhwali architecture in Osla and Gangaad with glacial river valleys and uninterrupted views of Swargarohini I, II, and III.",
+    "destination": "Uttarakhand",
+    "starting_point": "Dehradun",
+    "category": "Valley & Culture",
+    "difficulty": "Moderate",
+    "nights": 6,
+    "days": 7,
+    "altitude": "11,700 ft",
+    "temperature": "+12°C to 0°C",
+    "best_season": "Apr–Jun & Sep–Dec",
+    "seasonTags": ["Spring", "Summer", "Autumn"],
+    "price_mode": "fixed",
+    "price": 12999,
+    "gst_percent": 5,
+    "imageKey": "mountain-village",
+    "galleryKeys": ["mountain-village", "himalayan-river", "himalayan-valley", "snowy-peaks"],
+    "status": "published",
+    "featured": false,
+    "display_order": 7,
+    "rating": 4.8,
+    "reviewCount": 112,
+    "availableSeats": 9,
+    "fitnessRequired": "Prepare for 10–12 km walking days on gentle gradients; 4.5 km jog in 35 mins recommended.",
+    "thingsToCarry": [
+      "Ankle-support trekking boots & trekking pole",
+      "Warm fleece, down jacket, rain shell & woollen socks",
+      "Sunscreen, sunglasses, 2L hydration & power bank"
+    ],
+    "itinerary": [
+      { "id": 701, "day_number": 1, "title": "Dehradun to Sankri", "route": "Dehradun – Sankri", "description": "Scenic valley drive to Sankri.", "altitude": "6,400 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "200 km", "drive_duration": "8 hours", "meals": "Dinner", "accommodation": "Homestay" },
+      { "id": 702, "day_number": 2, "title": "Taluka to Cheludgad", "route": "Sankri – Taluka – Cheludgad", "description": "Drive to Taluka and hike along the Supin river under chestnut and walnut trees.", "altitude": "8,500 ft", "trek_distance": "11 km", "trek_duration": "5.5 hours", "drive_distance": "12 km", "drive_duration": "45 mins", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Tents" },
+      { "id": 703, "day_number": 3, "title": "Cheludgad to Kalkattiyadhar", "route": "Cheludgad – Osla – Kalkattiyadhar", "description": "Pass historic Osla village and climb to grassy Kalkattiyadhar.", "altitude": "9,800 ft", "trek_distance": "9 km", "trek_duration": "5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Tents" },
+      { "id": 704, "day_number": 4, "title": "Har Ki Dun Valley & Marinda Tal", "route": "Kalkattiyadhar – Har Ki Dun – Kalkattiyadhar", "description": "Explore the amphitheatre beneath Swargarohini and optionally hike toward Marinda Tal.", "altitude": "11,700 ft", "trek_distance": "12 km", "trek_duration": "6.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Tents" },
+      { "id": 705, "day_number": 5, "title": "Kalkattiyadhar to Osla / Pauni Gharat", "route": "Kalkattiyadhar – Pauni Gharat", "description": "Easy descent with time to interact with local villagers in Osla.", "altitude": "8,300 ft", "trek_distance": "9 km", "trek_duration": "4.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Tents" },
+      { "id": 706, "day_number": 6, "title": "Pauni Gharat to Taluka & Sankri", "route": "Pauni Gharat – Taluka – Sankri", "description": "Final river-trail walk to Taluka and drive back to Sankri.", "altitude": "6,400 ft", "trek_distance": "11 km", "trek_duration": "5 hours", "drive_distance": "12 km", "drive_duration": "45 mins", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Homestay" },
+      { "id": 707, "day_number": 7, "title": "Sankri to Dehradun", "route": "Sankri – Dehradun", "description": "Return drive to Dehradun.", "altitude": "2,100 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "200 km", "drive_duration": "8 hours", "meals": "Breakfast", "accommodation": "Trip ends at Dehradun" }
+    ],
+    "inclusions": [
+      "All homestays, tents, nutritious meals, forest permits & certified guides",
+      "Dehradun – Sankri – Taluka transfers"
+    ],
+    "exclusions": [
+      "5% GST, personal gear & porters"
+    ],
+    "policies": [
+      "Respect local temple customs in Osla village."
+    ],
+    "batches": [
+      { "id": 7001, "departure_date": "2027-04-10", "return_date": "2027-04-16", "total_seats": 12, "booked_seats": 3, "price": 12999, "status": "Open", "notes": "Spring blossoms" }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Chopta Tungnath Chandrashila Trek",
+    "slug": "chopta-tungnath-chandrashila-trek",
+    "short_description": "Reach the world's highest Shiva temple at Tungnath and climb Chandrashila peak for breathtaking 360° Himalayan views.",
+    "full_description": "Compact, scenic, and deeply rewarding, the Chopta–Tungnath–Chandrashila circuit packs high Himalayan grandeur into just 3 days. Walk through Deoriatal's mirror lake reflection of Chaukhamba and ascend the summit ridge above Tungnath.",
+    "destination": "Uttarakhand",
+    "starting_point": "Rishikesh",
+    "category": "Weekend Trek",
+    "difficulty": "Easy",
+    "nights": 2,
+    "days": 3,
+    "altitude": "12,083 ft",
+    "temperature": "+10°C to -3°C",
+    "best_season": "Year-round",
+    "seasonTags": ["Winter", "Spring", "Summer", "Autumn", "Year-round"],
+    "price_mode": "fixed",
+    "price": 5999,
+    "gst_percent": 5,
+    "imageKey": "rishikesh-river",
+    "galleryKeys": ["rishikesh-river", "snowy-peaks", "himalayan-valley", "rishikesh-statue"],
+    "status": "published",
+    "featured": false,
+    "display_order": 8,
+    "rating": 4.9,
+    "reviewCount": 245,
+    "availableSeats": 10,
+    "fitnessRequired": "Beginner friendly; comfortable walking 5–7 km on paved mountain stone trails.",
+    "thingsToCarry": [
+      "Sturdy walking/trekking shoes & warm winter jacket",
+      "Rain poncho, gloves, beanie & headlamp",
+      "Valid photo ID & 2L reusable bottles"
+    ],
+    "itinerary": [
+      { "id": 801, "day_number": 1, "title": "Rishikesh to Sari & Deoriatal", "route": "Rishikesh – Sari – Deoriatal", "description": "Drive to Sari village and hike 2.5 km to camp near Deoriatal reflecting Chaukhamba peaks.", "altitude": "8,000 ft", "trek_distance": "2.5 km", "trek_duration": "2 hours", "drive_distance": "195 km", "drive_duration": "7 hours", "meals": "Dinner", "accommodation": "Alpine tents / Eco stay" },
+      { "id": 802, "day_number": 2, "title": "Chopta – Tungnath – Chandrashila Summit", "route": "Sari – Chopta – Chandrashila – Chopta", "description": "Short drive to Chopta meadows, then trek past Tungnath temple to Chandrashila top.", "altitude": "12,083 ft", "trek_distance": "9 km", "trek_duration": "5.5 hours", "drive_distance": "22 km", "drive_duration": "45 mins", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Mountain camps at Chopta" },
+      { "id": 803, "day_number": 3, "title": "Chopta to Rishikesh", "route": "Chopta – Rishikesh", "description": "Breakfast with valley views and drive back to Rishikesh.", "altitude": "1,220 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "205 km", "drive_duration": "7.5 hours", "meals": "Breakfast", "accommodation": "Trip ends at Rishikesh" }
+    ],
+    "inclusions": [
+      "All camps, meals, permits, microspikes in winter & Rishikesh transport"
+    ],
+    "exclusions": [
+      "5% GST & personal snacks"
+    ],
+    "policies": [
+      "Leave no trace around Deoriatal and Kedarnath Wildlife Sanctuary."
+    ],
+    "batches": [
+      { "id": 8001, "departure_date": "2027-01-23", "return_date": "2027-01-25", "total_seats": 14, "booked_seats": 6, "price": 5999, "status": "Open", "notes": "Long weekend special" }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Brahmatal Trek",
+    "slug": "brahmatal-trek",
+    "short_description": "Pristine snow-covered ridge trail linking frozen Bekaltal and Brahmatal lakes beneath Trishul and Nanda Ghunti.",
+    "full_description": "While Kedarkantha gets crowded, Brahmatal rewards winter trekkers with quiet oak forests, two frozen alpine lakes (Bekaltal and Brahmatal), and one of the most dramatic ridge walks in the Indian Himalaya right beneath Mount Trishul.",
+    "destination": "Uttarakhand",
+    "starting_point": "Kathgodam",
+    "category": "Winter Trek",
+    "difficulty": "Easy to Moderate",
+    "nights": 5,
+    "days": 6,
+    "altitude": "12,250 ft",
+    "temperature": "+5°C to -7°C",
+    "best_season": "Dec to Mar",
+    "seasonTags": ["Winter", "Spring"],
+    "price_mode": "fixed",
+    "price": 10499,
+    "gst_percent": 5,
+    "imageKey": "snowy-peaks",
+    "galleryKeys": ["snowy-peaks", "himalayan-valley", "mountain-village", "rishikesh-river"],
+    "status": "published",
+    "featured": false,
+    "display_order": 9,
+    "rating": 4.8,
+    "reviewCount": 97,
+    "availableSeats": 8,
+    "fitnessRequired": "Jog 4.5 km in 35 mins to handle crisp winter ridge ascents comfortably.",
+    "thingsToCarry": [
+      "Waterproof ankle-support boots & warm socks",
+      "Down jacket, fleece, thermals & waterproof snow gloves",
+      "Polarized sunglasses, sunscreen & headlamp"
+    ],
+    "itinerary": [
+      { "id": 901, "day_number": 1, "title": "Kathgodam to Lohajung", "route": "Kathgodam – Lohajung", "description": "Drive across Kumaon valleys to Lohajung.", "altitude": "7,600 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "210 km", "drive_duration": "9 hours", "meals": "Dinner", "accommodation": "Guesthouse" },
+      { "id": 902, "day_number": 2, "title": "Lohajung to Bekaltal", "route": "Lohajung – Bekaltal", "description": "Trail through rhododendron forest to frozen Bekaltal lake.", "altitude": "9,885 ft", "trek_distance": "6 km", "trek_duration": "4.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 903, "day_number": 3, "title": "Bekaltal to Brahmatal", "route": "Bekaltal – Telandi – Brahmatal", "description": "Ascend to Telandi meadow with jaw-dropping Trishul views and camp near Brahmatal.", "altitude": "10,440 ft", "trek_distance": "7 km", "trek_duration": "5.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 904, "day_number": 4, "title": "Brahmatal Summit Ridge & Return to Khorurai", "route": "Brahmatal – Jhandi Top – Khorurai", "description": "Climb the snowy ridge to Brahmatal Top (12,250 ft) and descend to Khorurai campsite.", "altitude": "12,250 ft", "trek_distance": "9 km", "trek_duration": "6.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 905, "day_number": 5, "title": "Khorurai to Lohajung", "route": "Khorurai – Lohajung", "description": "Short gentle walk back to Lohajung base.", "altitude": "7,600 ft", "trek_distance": "4 km", "trek_duration": "2.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Guesthouse" },
+      { "id": 906, "day_number": 6, "title": "Lohajung to Kathgodam", "route": "Lohajung – Kathgodam", "description": "Return drive to Kathgodam.", "altitude": "1,490 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "210 km", "drive_duration": "9 hours", "meals": "Breakfast", "accommodation": "Trip ends at Kathgodam" }
+    ],
+    "inclusions": [
+      "Guesthouse + tented accommodation, all meals, microspikes, gaiters & permits",
+      "Certified leader, oxygen & Kathgodam round-trip transport"
+    ],
+    "exclusions": [
+      "5% GST & personal rentals"
+    ],
+    "policies": [
+      "Keep plastic waste minimal and respect forest checkpost timings."
+    ],
+    "batches": [
+      { "id": 9001, "departure_date": "2027-01-30", "return_date": "2027-02-04", "total_seats": 12, "booked_seats": 4, "price": 10499, "status": "Open", "notes": "Mid-winter ridge snow" }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Dayara Bugyal Trek",
+    "slug": "dayara-bugyal-trek",
+    "short_description": "Endless rolling alpine meadows turning snowy white in winter and emerald green in summer beneath Bandarpoonch.",
+    "full_description": "Spread across 28 square kilometres at 12,000 ft, Dayara Bugyal is one of India's finest high-altitude meadows. Ideal for families and first-time trekkers, the trail offers easy gradients, tranquil campsites at Gui, and close views of Black Peak and Srikanth.",
+    "destination": "Uttarakhand",
+    "starting_point": "Dehradun",
+    "category": "Meadow Trek",
+    "difficulty": "Easy",
+    "nights": 4,
+    "days": 5,
+    "altitude": "12,057 ft",
+    "temperature": "+10°C to -4°C",
+    "best_season": "Year-round",
+    "seasonTags": ["Winter", "Spring", "Summer", "Autumn", "Year-round"],
+    "price_mode": "fixed",
+    "price": 8999,
+    "gst_percent": 5,
+    "imageKey": "himalayan-valley",
+    "galleryKeys": ["himalayan-valley", "mountain-village", "snowy-peaks", "himalayan-river"],
+    "status": "published",
+    "featured": false,
+    "display_order": 10,
+    "rating": 4.9,
+    "reviewCount": 124,
+    "availableSeats": 10,
+    "fitnessRequired": "Great for beginners and families; brisk 4 km walk 3 times a week is ideal prep.",
+    "thingsToCarry": [
+      "Comfortable trekking boots, warm layers & rain jacket",
+      "Sunglasses, cap, water bottles & headlamp"
+    ],
+    "itinerary": [
+      { "id": 1001, "day_number": 1, "title": "Dehradun to Raithal", "route": "Dehradun – Uttarkashi – Raithal", "description": "Scenic drive up the Bhagirathi valley to heritage village Raithal.", "altitude": "7,100 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "185 km", "drive_duration": "7 hours", "meals": "Dinner", "accommodation": "Homestay" },
+      { "id": 1002, "day_number": 2, "title": "Raithal to Gui Campsite", "route": "Raithal – Gui", "description": "Gentle walk through golden oak woods to Gui meadow.", "altitude": "9,500 ft", "trek_distance": "4.5 km", "trek_duration": "3.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1003, "day_number": 3, "title": "Dayara Top & Bakariya Top", "route": "Gui – Dayara Bugyal – Bakariya Top – Gui", "description": "Explore the expansive Dayara meadow up to 12,057 ft Bakariya ridge facing Bandarpoonch.", "altitude": "12,057 ft", "trek_distance": "8 km", "trek_duration": "5.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1004, "day_number": 4, "title": "Gui to Raithal", "route": "Gui – Raithal", "description": "Relaxed downhill walk back to Raithal village.", "altitude": "7,100 ft", "trek_distance": "4.5 km", "trek_duration": "2.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Homestay" },
+      { "id": 1005, "day_number": 5, "title": "Raithal to Dehradun", "route": "Raithal – Dehradun", "description": "Drive back to Dehradun by evening.", "altitude": "2,100 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "185 km", "drive_duration": "7 hours", "meals": "Breakfast", "accommodation": "Trip ends at Dehradun" }
+    ],
+    "inclusions": [
+      "Homestay & alpine tent stays, all veg meals, permits & safety gear",
+      "Dehradun to Raithal round-trip transfers"
+    ],
+    "exclusions": [
+      "5% GST & personal gear"
+    ],
+    "policies": [
+      "Ideal beginner trek; winter batches include microspikes."
+    ],
+    "batches": [
+      { "id": 10001, "departure_date": "2027-02-20", "return_date": "2027-02-24", "total_seats": 12, "booked_seats": 2, "price": 8999, "status": "Open", "notes": "Beginner snow meadow" }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Sandakphu Phalut Trek",
+    "slug": "sandakphu-phalut-trek",
+    "short_description": "Ridge trek along the Singalila range offering simultaneous views of Everest, Makalu, Lhotse, and the Sleeping Buddha (Kanchenjunga).",
+    "full_description": "Sandakphu is the highest peak in West Bengal and one of the very few trails in the world where you can spot four of the five tallest mountains on Earth—Everest, Kanchenjunga, Lhotse, and Makalu—from a single ridge walk through bamboo and rhododendron sanctuaries.",
+    "destination": "West Bengal",
+    "starting_point": "New Jalpaiguri (NJP)",
+    "category": "Ridge & Panorama",
+    "difficulty": "Moderate",
+    "nights": 5,
+    "days": 6,
+    "altitude": "11,930 ft",
+    "temperature": "+10°C to -2°C",
+    "best_season": "Mar–May & Oct–Dec",
+    "seasonTags": ["Spring", "Autumn", "Winter"],
+    "price_mode": "fixed",
+    "price": 13499,
+    "gst_percent": 5,
+    "imageKey": "snowy-peaks",
+    "galleryKeys": ["snowy-peaks", "mountain-village", "himalayan-valley", "rishikesh-town"],
+    "status": "published",
+    "featured": false,
+    "display_order": 11,
+    "rating": 4.9,
+    "reviewCount": 141,
+    "availableSeats": 9,
+    "fitnessRequired": "Walk 12–15 km per day on rolling stone ridge paths; jog 4.5 km in 35 mins prior to arrival.",
+    "thingsToCarry": [
+      "Broken-in trekking boots with good ankle support",
+      "Windproof jacket, fleece mid-layer & warm woollen cap",
+      "Trekking pole, sunglasses, sunscreen & 2L water bottles"
+    ],
+    "itinerary": [
+      { "id": 1101, "day_number": 1, "title": "NJP to Jaubari / Dhotrey", "route": "NJP – Mirik – Jaubari", "description": "Drive past Darjeeling tea estates to the Nepal-India border ridge hamlet.", "altitude": "6,800 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "105 km", "drive_duration": "5 hours", "meals": "Dinner", "accommodation": "Tea-house homestay" },
+      { "id": 1102, "day_number": 2, "title": "Jaubari to Tumling", "route": "Jaubari – Meghma – Tumling", "description": "Enter Singalila National Park with early glimpses of the Kanchenjunga massif.", "altitude": "9,600 ft", "trek_distance": "10 km", "trek_duration": "5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Mountain lodge" },
+      { "id": 1103, "day_number": 3, "title": "Tumling to Kalipokhri", "route": "Tumling – Gairibas – Kalipokhri", "description": "Descend to Gairibas checkpost and climb to the sacred black pond of Kalipokhri.", "altitude": "10,400 ft", "trek_distance": "12 km", "trek_duration": "6 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Mountain lodge" },
+      { "id": 1104, "day_number": 4, "title": "Kalipokhri to Sandakphu Summit", "route": "Kalipokhri – Bikheybhanjang – Sandakphu", "description": "Steep climb up to Sandakphu ridge for sunset over Everest and Sleeping Buddha.", "altitude": "11,930 ft", "trek_distance": "6 km", "trek_duration": "4 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Ridge lodge" },
+      { "id": 1105, "day_number": 5, "title": "Sandakphu to Srikhola via Gurdum", "route": "Sandakphu – Gurdum – Srikhola", "description": "Sunrise summit panorama followed by a forested descent down to Srikhola stream.", "altitude": "6,200 ft", "trek_distance": "14 km", "trek_duration": "6 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Riverside lodge" },
+      { "id": 1106, "day_number": 6, "title": "Srikhola to NJP", "route": "Srikhola – NJP", "description": "Drive back to NJP / Bagdogra by afternoon.", "altitude": "400 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "115 km", "drive_duration": "5.5 hours", "meals": "Breakfast", "accommodation": "Trip ends at NJP" }
+    ],
+    "inclusions": [
+      "All tea-house/lodge stays, meals, Singalila National Park permits & local guides",
+      "NJP round-trip transfers"
+    ],
+    "exclusions": [
+      "5% GST & camera entry charges at Singalila checkpost"
+    ],
+    "policies": [
+      "Original passport or voter ID is recommended near the Indo-Nepal border."
+    ],
+    "batches": [
+      { "id": 11001, "departure_date": "2027-04-03", "return_date": "2027-04-08", "total_seats": 12, "booked_seats": 5, "price": 13499, "status": "Open", "notes": "Rhododendron bloom batch" }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Kashmir Great Lakes Trek",
+    "slug": "kashmir-great-lakes-trek",
+    "short_description": "Cross three high passes linking seven turquoise alpine lakes—Vishansar, Kishansar, Gadsar, Satsar, and Gangabal.",
+    "full_description": "Widely acclaimed as India's most scenic summer trek, the Kashmir Great Lakes route strings together emerald meadows, snow-fed glacial lakes, and wildflower passes beneath Mount Harmukh.",
+    "destination": "Jammu & Kashmir",
+    "starting_point": "Srinagar",
+    "category": "Alpine Lakes",
+    "difficulty": "Difficult",
+    "nights": 6,
+    "days": 7,
+    "altitude": "13,750 ft",
+    "temperature": "+14°C to +2°C",
+    "best_season": "Jul to Sep",
+    "seasonTags": ["Summer", "Monsoon"],
+    "price_mode": "fixed",
+    "price": 17999,
+    "gst_percent": 5,
+    "imageKey": "himalayan-river",
+    "galleryKeys": ["himalayan-river", "himalayan-valley", "snowy-peaks", "mountain-village"],
+    "status": "published",
+    "featured": false,
+    "display_order": 12,
+    "rating": 4.9,
+    "reviewCount": 189,
+    "availableSeats": 7,
+    "fitnessRequired": "Strong endurance needed for 12–15 km daily hikes over 13,500+ ft passes; 5 km run in 32 mins.",
+    "thingsToCarry": [
+      "Waterproof ankle-support boots & rain poncho",
+      "Warm down jacket, fleece, sunglasses & trekking poles",
+      "Original Aadhaar/Passport (mandatory for army checkposts)"
+    ],
+    "itinerary": [
+      { "id": 1201, "day_number": 1, "title": "Srinagar to Shitkadi (Sonamarg)", "route": "Srinagar – Sonamarg – Shitkadi", "description": "Drive along the Sindh river to Shitkadi base camp.", "altitude": "8,500 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "85 km", "drive_duration": "3.5 hours", "meals": "Dinner", "accommodation": "Alpine tents" },
+      { "id": 1202, "day_number": 2, "title": "Shitkadi to Nichnai via Shekdur", "route": "Shitkadi – Table Top – Nichnai", "description": "Ascend through maple and birch forests to wide Nichnai valley.", "altitude": "11,500 ft", "trek_distance": "11 km", "trek_duration": "6.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1203, "day_number": 3, "title": "Nichnai to Vishansar Lake via Nichnai Pass", "route": "Nichnai – Nichnai Pass – Vishansar", "description": "Cross 13,100 ft pass and descend to twin alpine lakes.", "altitude": "12,000 ft", "trek_distance": "12 km", "trek_duration": "7 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1204, "day_number": 4, "title": "Vishansar to Gadsar via Gadsar Pass", "route": "Vishansar – Kishansar – Gadsar Pass – Gadsar", "description": "Climb past Kishansar to the highest pass of the trek (13,750 ft).", "altitude": "13,750 ft", "trek_distance": "14 km", "trek_duration": "7.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1205, "day_number": 5, "title": "Gadsar to Satsar", "route": "Gadsar – Satsar Lakes", "description": "Walk across seven interconnected alpine ponds.", "altitude": "12,000 ft", "trek_distance": "11 km", "trek_duration": "5.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1206, "day_number": 6, "title": "Satsar to Gangabal via Zaj Pass", "route": "Satsar – Zaj Pass – Gangabal", "description": "Boulder traverse over Zaj Pass to twin lakes Gangabal and Nundkol beneath Mt. Harmukh.", "altitude": "13,000 ft", "trek_distance": "11 km", "trek_duration": "6.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1207, "day_number": 7, "title": "Gangabal to Naranag & Srinagar", "route": "Gangabal – Naranag – Srinagar", "description": "Steep pine descent to Naranag and drive back to Srinagar.", "altitude": "7,450 ft", "trek_distance": "11 km", "trek_duration": "5.5 hours", "drive_distance": "55 km", "drive_duration": "2.5 hours", "meals": "Breakfast", "accommodation": "Trip ends at Srinagar" }
+    ],
+    "inclusions": [
+      "All alpine tents, veg meals, permits, safety gear & Srinagar transfers"
+    ],
+    "exclusions": [
+      "5% GST, personal offload mules & Srinagar hotel stay"
+    ],
+    "policies": [
+      "Original Aadhaar/Passport mandatory for army verification at checkposts."
+    ],
+    "batches": [
+      { "id": 12001, "departure_date": "2027-07-24", "return_date": "2027-07-30", "total_seats": 12, "booked_seats": 6, "price": 17999, "status": "Filling Fast", "notes": "Peak alpine wildflower bloom" }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Rupin Pass Trek",
+    "slug": "rupin-pass-trek",
+    "short_description": "Thrilling crossover from Uttarakhand to Himachal past hanging villages, three-tier waterfalls, and a dramatic snow gully.",
+    "full_description": "Rupin Pass packs a fresh surprise into every single day—cliffside wooden villages in Jhaka, glacial river walks, a three-stage waterfall camp, and a steep snow-gully pass crossing at 15,250 ft descending into Sangla Valley.",
+    "destination": "Himachal Pradesh",
+    "starting_point": "Dehradun",
+    "category": "Crossover Pass",
+    "difficulty": "Difficult",
+    "nights": 7,
+    "days": 8,
+    "altitude": "15,250 ft",
+    "temperature": "+10°C to -5°C",
+    "best_season": "May–Jun & Sep–Oct",
+    "seasonTags": ["Summer", "Autumn"],
+    "price_mode": "fixed",
+    "price": 16499,
+    "gst_percent": 5,
+    "imageKey": "mountain-village",
+    "galleryKeys": ["mountain-village", "himalayan-river", "snowy-peaks", "himalayan-valley"],
+    "status": "published",
+    "featured": false,
+    "display_order": 13,
+    "rating": 4.9,
+    "reviewCount": 108,
+    "availableSeats": 6,
+    "fitnessRequired": "High fitness required: 5 km run under 32 mins plus strength training for steep ascents.",
+    "thingsToCarry": [
+      "Sturdy high-ankle boots, gaiters & trekking poles",
+      "Down jacket, waterproof shell, thermals & snow gloves",
+      "Sunglasses, headlamp & 2L hydration"
+    ],
+    "itinerary": [
+      { "id": 1301, "day_number": 1, "title": "Dehradun to Dhaula", "route": "Dehradun – Mori – Dhaula", "description": "Drive along Tons & Rupin rivers to Dhaula trailhead.", "altitude": "5,500 ft", "trek_distance": "", "trek_duration": "", "drive_distance": "210 km", "drive_duration": "9 hours", "meals": "Dinner", "accommodation": "Homestay / Tents" },
+      { "id": 1302, "day_number": 2, "title": "Dhaula to Sewa", "route": "Dhaula – Sewa", "description": "Follow the Rupin gorge into the border village of Sewa.", "altitude": "6,300 ft", "trek_distance": "11 km", "trek_duration": "5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Tents / Homestay" },
+      { "id": 1303, "day_number": 3, "title": "Sewa to Jakha (Hanging Village)", "route": "Sewa – Bawta – Jakha", "description": "Cross wooden bridges and climb to cliff-hugging Jakha village.", "altitude": "8,700 ft", "trek_distance": "9 km", "trek_duration": "5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Homestay" },
+      { "id": 1304, "day_number": 4, "title": "Jakha to Saruwas Thatch", "route": "Jakha – Buras Kandi – Saruwas", "description": "Cross snow bridges and silver birch forests to alpine clearing.", "altitude": "11,150 ft", "trek_distance": "11 km", "trek_duration": "6 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1305, "day_number": 5, "title": "Saruwas Thatch to Dhanderas Thatch", "route": "Saruwas – Lower Waterfall", "description": "Open U-shaped meadow walk facing the towering Rupin waterfall.", "altitude": "11,680 ft", "trek_distance": "5 km", "trek_duration": "3.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1306, "day_number": 6, "title": "Dhanderas to Upper Waterfall Camp", "route": "Lower Waterfall – Rata Pheri", "description": "Steep climb up beside the waterfall for pass acclimatisation.", "altitude": "13,120 ft", "trek_distance": "3.5 km", "trek_duration": "3.5 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1307, "day_number": 7, "title": "Cross Rupin Pass to Ronti Gad", "route": "Rata Pheri – Rupin Pass – Ronti Gad", "description": "Climb the snow gully to 15,250 ft pass and descend toward Kinnaur.", "altitude": "15,250 ft", "trek_distance": "12 km", "trek_duration": "9 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1308, "day_number": 8, "title": "Ronti Gad to Sangla & Shimla Drop", "route": "Ronti Gad – Sangla – Shimla", "description": "Descend past Kinner Kailash views to Sangla and board Shimla transfer.", "altitude": "8,800 ft", "trek_distance": "12 km", "trek_duration": "5 hours", "drive_distance": "220 km", "drive_duration": "8 hours", "meals": "Breakfast", "accommodation": "Trip ends at Shimla" }
+    ],
+    "inclusions": [
+      "All stays, meals, permits, microspikes/ropes & Dehradun/Shimla transfers"
+    ],
+    "exclusions": [
+      "5% GST & personal gear"
+    ],
+    "policies": [
+      "Pickup is Dehradun and drop is Shimla—book return travel accordingly."
+    ],
+    "batches": [
+      { "id": 13001, "departure_date": "2027-05-15", "return_date": "2027-05-22", "total_seats": 10, "booked_seats": 4, "price": 16499, "status": "Open", "notes": "Spring snow gully crossover" }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Bhrigu Lake Trek",
+    "slug": "bhrigu-lake-trek",
+    "short_description": "Fast-ascent alpine ridge trek above Manali leading to a sacred high-altitude glacial lake at 14,100 ft.",
+    "full_description": "Unique among Himalayan treks, Bhrigu Lake takes you straight above the tree line on Day 1 itself. Walk rolling alpine grasslands above Gulaba with panoramic views of Hanuman Tibba and Deo Tibba peaks before reaching the colour-shifting glacial lake.",
+    "destination": "Himachal Pradesh",
+    "starting_point": "Manali",
+    "category": "Alpine Lakes",
+    "difficulty": "Easy to Moderate",
+    "nights": 3,
+    "days": 4,
+    "altitude": "14,100 ft",
+    "temperature": "+12°C to 0°C",
+    "best_season": "May to Oct",
+    "seasonTags": ["Summer", "Monsoon", "Autumn"],
+    "price_mode": "fixed",
+    "price": 7499,
+    "gst_percent": 5,
+    "imageKey": "himalayan-valley",
+    "galleryKeys": ["himalayan-valley", "snowy-peaks", "himalayan-river", "mountain-village"],
+    "status": "published",
+    "featured": false,
+    "display_order": 14,
+    "rating": 4.8,
+    "reviewCount": 152,
+    "availableSeats": 10,
+    "fitnessRequired": "Good cardiovascular fitness for quick altitude gain; 4.5 km jog in 35 mins recommended.",
+    "thingsToCarry": [
+      "Waterproof trekking boots, warm fleece & down jacket",
+      "Rain shell, sunglasses, sunscreen & 2L water"
+    ],
+    "itinerary": [
+      { "id": 1401, "day_number": 1, "title": "Manali to Gulaba & Jonker Thatch", "route": "Manali – Gulaba – Jonker Thatch", "description": "Drive up the Rohtang highway to Gulaba and trek into grassy ridge meadows.", "altitude": "10,370 ft", "trek_distance": "4 km", "trek_duration": "3 hours", "drive_distance": "22 km", "drive_duration": "1.5 hours", "meals": "Lunch, Snacks & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1402, "day_number": 2, "title": "Jonker Thatch to Rola Kholi", "route": "Jonker Thatch – Rola Kholi", "description": "Traverse high pastures with dramatic views of Seven Sisters and Pir Panjal peaks.", "altitude": "12,566 ft", "trek_distance": "5 km", "trek_duration": "4 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1403, "day_number": 3, "title": "Bhrigu Lake Summit & Back to Rola Kholi", "route": "Rola Kholi – Bhrigu Lake – Rola Kholi", "description": "Steep morning hike up moraines to sacred Bhrigu Lake and return to camp.", "altitude": "14,100 ft", "trek_distance": "8 km", "trek_duration": "6 hours", "drive_distance": "", "drive_duration": "", "meals": "Breakfast, Packed Lunch & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1404, "day_number": 4, "title": "Rola Kholi to Gulaba & Manali", "route": "Rola Kholi – Gulaba – Manali", "description": "Descend to Gulaba and drive back to Manali by afternoon.", "altitude": "6,725 ft", "trek_distance": "9 km", "trek_duration": "4.5 hours", "drive_distance": "22 km", "drive_duration": "1.5 hours", "meals": "Breakfast", "accommodation": "Trip ends at Manali" }
+    ],
+    "inclusions": [
+      "Alpine camping, all meals, permits & Manali – Gulaba transfers"
+    ],
+    "exclusions": [
+      "5% GST & personal gear"
+    ],
+    "policies": [
+      "Stay hydrated to acclimatise cleanly on Day 1–2."
+    ],
+    "batches": [
+      { "id": 14001, "departure_date": "2027-06-05", "return_date": "2027-06-08", "total_seats": 12, "booked_seats": 3, "price": 7499, "status": "Open", "notes": "Early summer frozen lake" }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Nag Tibba Trek",
+    "slug": "nag-tibba-trek",
+    "short_description": "Quick 2-day weekend summit trek near Mussoorie & Dehradun with panoramic views of Swargarohini and Bandarpoonch.",
+    "full_description": "Ideal for busy weekenders and first-time trekkers, Nag Tibba ('Serpent's Peak') rises to 9,915 ft through oak and deodar forests above Pantwari village—delivering big Garhwal summit views within 48 hours from Dehradun.",
+    "destination": "Uttarakhand",
+    "starting_point": "Dehradun",
+    "category": "Weekend Trek",
+    "difficulty": "Easy",
+    "nights": 1,
+    "days": 2,
+    "altitude": "9,915 ft",
+    "temperature": "+14°C to 0°C",
+    "best_season": "Year-round",
+    "seasonTags": ["Winter", "Spring", "Summer", "Autumn", "Year-round"],
+    "price_mode": "fixed",
+    "price": 3499,
+    "gst_percent": 5,
+    "imageKey": "rishikesh-statue",
+    "galleryKeys": ["rishikesh-statue", "himalayan-valley", "snowy-peaks", "rishikesh-river"],
+    "status": "published",
+    "featured": false,
+    "display_order": 15,
+    "rating": 4.8,
+    "reviewCount": 276,
+    "availableSeats": 14,
+    "fitnessRequired": "Beginner friendly; comfortable walking 6–8 km uphill at a relaxed pace.",
+    "thingsToCarry": [
+      "Trekking or sports shoes with good grip",
+      "Warm jacket, fleece, rain poncho, headlamp & 2L water"
+    ],
+    "itinerary": [
+      { "id": 1501, "day_number": 1, "title": "Dehradun to Pantwari & Base Camp", "route": "Dehradun – Mussoorie – Pantwari – Base Camp", "description": "Early morning drive to Pantwari and gentle 4 km climb to Kathian base camp.", "altitude": "7,600 ft", "trek_distance": "4 km", "trek_duration": "3 hours", "drive_distance": "85 km", "drive_duration": "3.5 hours", "meals": "Lunch, Snacks & Dinner", "accommodation": "Alpine tents" },
+      { "id": 1502, "day_number": 2, "title": "Nag Tibba Summit & Return to Dehradun", "route": "Base Camp – Nag Tibba Top – Pantwari – Dehradun", "description": "Sunrise climb to Nag Tibba Jhandi Top (9,915 ft), descend to Pantwari, and drive back to Dehradun.", "altitude": "9,915 ft", "trek_distance": "9 km", "trek_duration": "5.5 hours", "drive_distance": "85 km", "drive_duration": "3.5 hours", "meals": "Breakfast & Lunch", "accommodation": "Trip ends at Dehradun" }
+    ],
+    "inclusions": [
+      "Tented stay, sleeping bags, all veg meals, guide & Dehradun round-trip transport"
+    ],
+    "exclusions": [
+      "5% GST & personal snacks"
+    ],
+    "policies": [
+      "Great starter trek for families and corporate weekend groups."
+    ],
+    "batches": [
+      { "id": 15001, "departure_date": "2027-01-16", "return_date": "2027-01-17", "total_seats": 16, "booked_seats": 7, "price": 3499, "status": "Open", "notes": "Every Saturday–Sunday" }
+    ]
+  }
+]

@@ -1,62 +1,39 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import Header, { WhatsAppIcon } from './components/Header.jsx'
-import rishikeshRiver from './assets/trek-gallery/rishikesh-river.webp'
-import mountainVillage from './assets/trek-gallery/mountain-village.webp'
-import himalayanValley from './assets/trek-gallery/himalayan-valley.webp'
-import snowyPeaks from './assets/trek-gallery/snowy-peaks.webp'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import Button from './components/Button.jsx'
+import FaqAccordion from './components/FaqAccordion.jsx'
+import FloatingActions from './components/FloatingActions.jsx'
+import Footer from './components/Footer.jsx'
+import Header from './components/Header.jsx'
+import {
+  ArrowRightIcon,
+  ClockIcon,
+  MailIcon,
+  MapPinIcon,
+  MountainIcon,
+  PhoneIcon,
+  SearchIcon,
+  WhatsAppIcon,
+} from './components/Icons.jsx'
+import InquiryForm from './components/InquiryForm.jsx'
+import LightboxModal from './components/LightboxModal.jsx'
+import SavedTripsDrawer from './components/SavedTripsDrawer.jsx'
+import StatsCounter from './components/StatsCounter.jsx'
+import TestimonialsSlider from './components/TestimonialsSlider.jsx'
+import TrekCard from './components/TrekCard.jsx'
+import { buildWhatsAppUrl, getContactInfo } from './config/siteConfig.js'
+import { TravelProvider } from './context/TravelContext.jsx'
+import { faqsData } from './data/faqs.js'
+import {
+  enrichTreks,
+  galleryShowcase,
+  imageByKey,
+  seededTreks,
+} from './data/trekCatalog.js'
+import TrekDetailPage from './pages/TrekDetailPage.jsx'
+import TrekListPage from './pages/TrekListPage.jsx'
 import './App.css'
 import './theme.css'
-
-// Legacy story data remains below for content compatibility; aliases avoid
-// loading the unused gallery assets into the initial bundle.
-const rishikeshTown = rishikeshRiver
-const himalayanRiver = rishikeshRiver
-const rishikeshStatue = rishikeshRiver
-
-const fallbackImage = snowyPeaks
-const _photoStory = [
-  { src: rishikeshRiver, alt: 'The Ganga flowing below the Himalayan foothills', title: 'The river sets the pace.', place: 'Rishikesh · The beginning' },
-  { src: rishikeshTown, alt: 'Riverside temples and hills in Rishikesh', title: 'A valley full of stories.', place: 'Rishikesh · By the water' },
-  { src: mountainVillage, alt: 'A mountain settlement surrounded by high peaks', title: 'Life at the mountain’s edge.', place: 'Uttarakhand · Along the route' },
-  { src: himalayanValley, alt: 'Green Himalayan ridges and a broad valley', title: 'Room to breathe again.', place: 'Garhwal · The long way up' },
-  { src: snowyPeaks, alt: 'Snow-covered Himalayan peaks in afternoon light', title: 'Where the world opens up.', place: 'High Himalaya · Above the tree line' },
-  { src: himalayanRiver, alt: 'A turquoise river winding through a Himalayan gorge', title: 'Follow the water home.', place: 'Uttarakhand · The way back' },
-  { src: rishikeshStatue, alt: 'A riverside statue in Rishikesh', title: 'Carry the quiet with you.', place: 'Rishikesh · Until next time' },
-]
-
-// One high-priority hero image keeps the visual impact without seven layered,
-// scroll-animated images competing for GPU memory on every page visit.
-const heroPhotos = [
-  { src: rishikeshRiver, alt: 'The Ganga flowing below the Himalayan foothills', title: 'The river sets the pace.', place: 'Rishikesh · The beginning' },
-]
-
-const kuariItinerary = [
-  { day: '01', title: 'Rishikesh to Joshimath', route: 'The road to the mountains', altitude: '6,150 ft', travel: 'Drive · 260 km / approx. 9 hrs', stay: 'Guest house · double, triple or quad sharing', meals: 'Dinner' },
-  { day: '02', title: 'Dhak to Gulling campsite', route: 'Drive to Dhak, then walk into the wild', altitude: '9,600 ft', travel: 'Drive · 12 km / 30 min  ·  Trek · 3 km / approx. 4 hrs', stay: 'Alpine tents · double or triple sharing', meals: 'Breakfast, lunch, evening snacks & dinner' },
-  { day: '03', title: 'Gulling to Khullara', route: 'A slow climb through oak and meadow', altitude: '9,600 ft → 11,070 ft', travel: 'Trek · 6 km / approx. 5 hrs', stay: 'Alpine tents · double or triple sharing', meals: 'Breakfast, lunch, evening snacks & dinner' },
-  { day: '04', title: 'Kuari Pass summit', route: 'Khullara to Kuari Pass and back', altitude: '11,070 ft → 12,516 ft → 11,070 ft', travel: 'Trek · 8 km / approx. 7 hrs', stay: 'Alpine tents · double or triple sharing', meals: 'Breakfast, lunch, evening snacks & dinner' },
-  { day: '05', title: 'Khullara to Joshimath', route: 'Down to Dhak, then back to base', altitude: '11,070 ft → 6,150 ft', travel: 'Trek · 8 km / approx. 7 hrs  ·  Drive · 12 km / 30 min', stay: 'Guest house · double or triple sharing', meals: 'Breakfast, lunch, evening snacks & dinner' },
-  { day: '06', title: 'Joshimath to Rishikesh', route: 'Carry the mountains home', altitude: 'Return journey', travel: 'Drive · 260 km / approx. 9 hrs', stay: 'Trip concludes in Rishikesh', meals: 'Breakfast' },
-]
-
-const kuariInclusions = [
-  'All stays from Joshimath to Joshimath on a sharing basis.',
-  'Guest-house stays on days 1 and 5; Alpine Dome tents on days 2, 3 and 4.',
-  'Vegetarian meals from day 1 dinner through day 6 breakfast.',
-  'Certified trek leader, skilled local staff, cooks and helpers.',
-  'Camping, kitchen and dining tents, plus common trek equipment.',
-  'Sleeping bags, mats, microspikes, gaiters as needed, first aid and portable oxygen.',
-  'Forest permits, camping fee, trail management fee and transport from Rishikesh.',
-]
-
-const kuariExclusions = [
-  '5% GST and personal expenses.',
-  'Personal trekking gear such as gumboots and trekking poles.',
-  'Personal or travel insurance.',
-  'Packaged water, bottled or canned beverages, snacks and nutrition bars.',
-  'Camera, drone, and costs caused by personal choice, medical emergency or changed government guidelines.',
-]
 
 async function api(path, options = {}) {
   const token = localStorage.getItem('travel_token')
@@ -65,439 +42,692 @@ async function api(path, options = {}) {
   if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json'
   const response = await fetch(path, { ...options, headers })
   if (response.status === 204) return null
+  const contentType = response.headers.get('content-type') || ''
+  if (!contentType.includes('application/json')) {
+    throw new Error('Request failed')
+  }
   const data = await response.json().catch(() => ({}))
   if (!response.ok) throw new Error(data.error || 'Request failed')
   return data
 }
 
-function Footer({ settings }) {
-  return (
-    <footer className="footer" id="contact">
-      <div>
-        <div className="brand footer-brand"><span className="brand-mark">HT</span><span>{settings.site_name}</span></div>
-        <p>Thoughtful Himalayan journeys, led by local experts.</p>
-      </div>
-      <div><h4>Explore</h4><Link to="/treks">All treks</Link><a href="#why-us">Why choose us</a></div>
-      <div><h4>Contact</h4><a href={`mailto:${settings.email}`}>{settings.email}</a><a href={`tel:${settings.phone}`}>{settings.phone}</a></div>
-      <div className="footer-bottom">© 2026 Himalayan Trails</div>
-    </footer>
-  )
-}
+function HeroQuickSearch() {
+  const navigate = useNavigate()
+  const [query, setQuery] = useState('')
+  const [season, setSeason] = useState('')
+  const [duration, setDuration] = useState('')
+  const [difficulty, setDifficulty] = useState('')
 
-function StatusBadge({ trek }) {
-  const batch = trek.batches?.find((item) => item.status !== 'Cancelled')
-  if (!batch) return <span className="status-badge">Plan your trek</span>
-  return <span className="status-badge">{batch.status}</span>
-}
+  const handleSearch = (event) => {
+    event.preventDefault()
+    const params = new URLSearchParams()
+    if (query.trim()) params.set('search', query.trim())
+    if (season) params.set('season', season)
+    if (duration) params.set('duration', duration)
+    if (difficulty) params.set('difficulty', difficulty)
+    const qs = params.toString()
+    navigate(qs ? `/treks?${qs}` : '/treks')
+  }
 
-function TrekCard({ trek }) {
-  return (
-    <article className="trek-card">
-      <Link className="trek-image-wrap" to={`/treks/${trek.slug}`}>
-        <img src={trek.cover_image || fallbackImage} alt={trek.name} loading="lazy" decoding="async" />
-        {trek.featured && <span className="featured-badge">Featured</span>}
-        <StatusBadge trek={trek} />
-      </Link>
-      <div className="trek-card-body">
-        <p className="eyebrow">{trek.destination}</p>
-        <h3><Link to={`/treks/${trek.slug}`}>{trek.name}</Link></h3>
-        <p className="trek-description">{trek.short_description}</p>
-        <div className="facts-row">
-          <span>{trek.days} Days</span><span>{trek.difficulty}</span><span>{trek.altitude}</span>
-        </div>
-        <div className="card-footer">
-          <strong>{trek.price_mode === 'on_request' ? 'Price on request' : `₹${trek.price?.toLocaleString('en-IN')}`}</strong>
-          <Link className="text-link" to={`/treks/${trek.slug}`}>View trek →</Link>
-        </div>
-      </div>
-    </article>
-  )
-}
+  const quickVibes = [
+    { label: 'Winter Snow', to: '/treks?season=Winter' },
+    { label: 'Beginner Friendly', to: '/treks?difficulty=Easy' },
+    { label: 'Weekend Escapes', to: '/treks?duration=1-3' },
+    { label: 'Alpine Lakes', to: '/treks?search=Lake' },
+    { label: 'Crossover Passes', to: '/treks?search=Pass' },
+    { label: 'Monsoon Blooms', to: '/treks?season=Monsoon' },
+  ]
 
-function KuariPassHomeFeature() {
   return (
-    <section className="kuari-feature" id="kuari-pass">
-      <div className="kuari-intro">
-        <div className="kuari-intro-image"><img src={himalayanValley} alt="Himalayan valley on the Kuari Pass route" loading="lazy" decoding="async" /></div>
-        <div className="kuari-intro-copy">
-          <p className="eyebrow">The signature journey · Uttarakhand</p>
-          <h2>Kuari Pass<br /><em>5 nights, 6 days.</em></h2>
-          <p>A classic Himalayan walk from Rishikesh to the summit ridge—made for first-time high-altitude trekkers who want a real mountain story.</p>
-          <div className="kuari-facts">
-            <span><b>Difficulty</b>Easy to moderate</span><span><b>Highest point</b>12,516 ft</span><span><b>Temperature</b>+5°C to −5°C</span><span><b>Pickup & drop</b>Rishikesh</span>
+    <div className="hero-search-wrapper">
+      <form className="hero-quick-search" onSubmit={handleSearch} role="search" aria-label="Quick trek search">
+        <div className="hero-quick-field hero-quick-query">
+          <label htmlFor="hero-search-query">Where do you want to go?</label>
+          <div className="hero-input-inner">
+            <SearchIcon className="icon-xs" />
+            <input
+              id="hero-search-query"
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Kuari Pass, Kedarkantha, Kashmir, Himachal..."
+            />
           </div>
-          <a className="kuari-inline-link" href="#kuari-itinerary">See the day-by-day route <span aria-hidden="true">↓</span></a>
         </div>
-      </div>
 
-      <div className="kuari-itinerary" id="kuari-itinerary">
-        <div className="kuari-section-heading"><p className="eyebrow">The itinerary</p><h2>Six days. One unforgettable ridge.</h2><p>Each day is paced to let you acclimatise, explore and enjoy the trail.</p></div>
-        <div className="kuari-days">{kuariItinerary.map((item) => <article className="kuari-day" key={item.day}><span className="kuari-day-number">{item.day}</span><div><p className="kuari-route">{item.route}</p><h3>{item.title}</h3><dl><div><dt>Altitude</dt><dd>{item.altitude}</dd></div><div><dt>On the move</dt><dd>{item.travel}</dd></div><div><dt>Stay</dt><dd>{item.stay}</dd></div><div><dt>Meals</dt><dd>{item.meals}</dd></div></dl></div></article>)}</div>
-      </div>
+        <div className="hero-quick-field">
+          <label htmlFor="hero-search-season">Travel Season</label>
+          <select id="hero-search-season" value={season} onChange={(e) => setSeason(e.target.value)}>
+            <option value="">Any season</option>
+            <option value="Winter">Winter (Dec–Feb)</option>
+            <option value="Spring">Spring (Mar–Apr)</option>
+            <option value="Summer">Summer (May–Jun)</option>
+            <option value="Monsoon">Monsoon (Jul–Aug)</option>
+            <option value="Autumn">Autumn (Sep–Nov)</option>
+          </select>
+        </div>
 
-      <div className="kuari-details">
-        <div className="kuari-season-card"><p className="eyebrow">When to go</p><h2>Snowy, silent,<br />spectacular.</h2><p>Possible year-round. For a snow-covered Kuari Pass, plan between November and April.</p><span>Best for snow: Nov — Apr</span></div>
-        <div className="kuari-list-card"><p className="eyebrow">Included</p><h3>Everything for the trail.</h3><ul>{kuariInclusions.map((item) => <li key={item}><span>+</span>{item}</li>)}</ul></div>
-        <div className="kuari-list-card kuari-exclusions"><p className="eyebrow">Not included</p><h3>Plan these separately.</h3><ul>{kuariExclusions.map((item) => <li key={item}><span>—</span>{item}</li>)}</ul></div>
-      </div>
+        <div className="hero-quick-field">
+          <label htmlFor="hero-search-duration">Duration</label>
+          <select id="hero-search-duration" value={duration} onChange={(e) => setDuration(e.target.value)}>
+            <option value="">Any duration</option>
+            <option value="1-3">1–3 Days</option>
+            <option value="4-6">4–6 Days</option>
+            <option value="7+">7+ Days</option>
+          </select>
+        </div>
 
-      <div className="kuari-cta"><div><p className="eyebrow">Ready when you are</p><h2>Make Kuari Pass<br /><em>your next story.</em></h2></div><Link className="button" to="/contact">Ask about Kuari Pass <span aria-hidden="true">↗</span></Link></div>
-    </section>
+        <div className="hero-quick-field">
+          <label htmlFor="hero-search-difficulty">Pace / Level</label>
+          <select id="hero-search-difficulty" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
+            <option value="">All levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Easy to Moderate">Easy to Moderate</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Difficult">Difficult</option>
+          </select>
+        </div>
+
+        <div className="hero-quick-submit">
+          <Button variant="primary" size="md" type="submit">
+            <span>Find Trips</span>
+            <ArrowRightIcon className="icon-xs" />
+          </Button>
+        </div>
+      </form>
+
+      <div className="hero-vibe-chips" aria-label="Popular travel styles">
+        <span className="hero-vibe-label">Trending:</span>
+        {quickVibes.map((vibe) => (
+          <Button key={vibe.label} variant="ghost" size="sm" to={vibe.to} className="hero-vibe-pill">
+            {vibe.label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const SEASON_GUIDES = [
+  {
+    id: 'Winter',
+    label: 'Winter',
+    months: 'Dec – Feb',
+    headline: 'Crisp snow ridges & frozen alpine lakes',
+    tip: 'Expect sub-zero nights, crunchy snow trails, and crystal-clear Garhwal panoramas.',
+  },
+  {
+    id: 'Spring',
+    label: 'Spring',
+    months: 'Mar – Apr',
+    headline: 'Blooming rhododendrons & lingering summit snow',
+    tip: 'Ideal daytime temperatures with colourful oak forests and high mountain visibility.',
+  },
+  {
+    id: 'Summer',
+    label: 'Summer',
+    months: 'May – Jun',
+    headline: 'High crossover passes & glacier valleys open up',
+    tip: 'Escape city heat across Spiti, Rupin Pass, and 14,000+ ft Himalayan amphitheatres.',
+  },
+  {
+    id: 'Monsoon',
+    label: 'Monsoon',
+    months: 'Jul – Aug',
+    headline: 'Emerald meadows & rare Himalayan wildflowers',
+    tip: 'Rain-shadow valleys like Kashmir Great Lakes, Hampta Pass, and Valley of Flowers shine.',
+  },
+  {
+    id: 'Autumn',
+    label: 'Autumn',
+    months: 'Sep – Nov',
+    headline: 'Post-monsoon clarity & golden oak forests',
+    tip: 'Sharpest sunrise views of Nanda Devi, Kanchenjunga, and clear starry night skies.',
+  },
+]
+
+const DESTINATION_CARDS = [
+  {
+    region: 'Uttarakhand',
+    subtitle: 'Garhwal & Kumaon Trails',
+    highlights: 'Kuari Pass · Kedarkantha · Valley of Flowers · Roopkund',
+    imageKey: 'himalayan-valley',
+  },
+  {
+    region: 'Himachal Pradesh',
+    subtitle: 'Kullu, Spiti & Dhauladhar',
+    highlights: 'Hampta Pass · Rupin Pass · Bhrigu Lake · Triund',
+    imageKey: 'himalayan-river',
+  },
+  {
+    region: 'Jammu & Kashmir',
+    subtitle: 'Highland Alpine Lakes',
+    highlights: 'Kashmir Great Lakes · Vishansar & Tarsar Meadows',
+    imageKey: 'snowy-peaks',
+  },
+  {
+    region: 'West Bengal',
+    subtitle: 'Singalila & Kanchenjunga Ridge',
+    highlights: 'Sandakphu Phalut · 4 of the World’s 5 Highest Peaks',
+    imageKey: 'mountain-village',
+  },
+]
+
+function HomePage({ treks, settings, faqs }) {
+  const [lightboxIndex, setLightboxIndex] = useState(null)
+  const [activeSeason, setActiveSeason] = useState('Winter')
+  const contact = getContactInfo(settings)
+  const featuredTreks = treks.filter((t) => t.featured).slice(0, 6)
+  const heroPhoto = imageByKey['snowy-peaks']
+  const whyPhoto = imageByKey['mountain-village']
+
+  const destinations = DESTINATION_CARDS.map((dest) => {
+    const matching = treks.filter((t) => (t.destination || '').toLowerCase() === dest.region.toLowerCase())
+    const prices = matching.map((t) => Number(t.price)).filter((n) => Number.isFinite(n) && n > 0)
+    const minPrice = prices.length ? Math.min(...prices) : null
+    return {
+      ...dest,
+      count: matching.length,
+      minPrice,
+      photo: imageByKey[dest.imageKey] || heroPhoto,
+    }
+  })
+
+  const seasonGuide = SEASON_GUIDES.find((s) => s.id === activeSeason) || SEASON_GUIDES[0]
+  const seasonTreks = treks
+    .filter((t) => (t.seasonTags || []).some((tag) => tag.toLowerCase() === activeSeason.toLowerCase()))
+    .slice(0, 3)
+
+  const whyPillars = [
+    {
+      num: '01',
+      title: 'Certified Local Leaders',
+      text: 'NIM & HMI mountaineering-certified leaders and local mountain staff who know every pass and weather shift.',
+    },
+    {
+      num: '02',
+      title: 'Safety Without Shortcuts',
+      text: 'Twice-daily SpO2 oximeter checks, portable oxygen cylinders, medical first aid, and gradual acclimatisation schedules.',
+    },
+    {
+      num: '03',
+      title: 'Small Groups (Max 14)',
+      text: 'Unrushed trail pacing, twin-sharing alpine tents, and personal support ideal for solo travellers and first-timers.',
+    },
+    {
+      num: '04',
+      title: 'Eco-Friendly & Local First',
+      text: 'Strict Leave-No-Trace camping, zero single-use plastics on trails, and partnerships with local Garhwal & Kullu families.',
+    },
+  ]
+
+  const isDefaultTitle = !contact.heroTitle || contact.heroTitle === 'Walk beyond the ordinary'
+
+  return (
+    <main className="home-page">
+      <section className="hero-banner">
+        <img
+          src={heroPhoto.src}
+          alt={heroPhoto.alt}
+          className="hero-banner-img"
+          width="1600"
+          height="900"
+          fetchPriority="high"
+        />
+        <div className="hero-banner-overlay" aria-hidden="true" />
+        <div className="container hero-banner-content">
+          <div className="hero-copy-block">
+            <p className="hero-kicker">Curated Himalayan Expeditions · Est. for the Trail</p>
+            <h1>
+              {isDefaultTitle ? (
+                <>
+                  Walk beyond the <em>ordinary.</em>
+                </>
+              ) : (
+                contact.heroTitle
+              )}
+            </h1>
+            <p className="hero-subtitle">{contact.heroSubtitle}</p>
+            <div className="hero-cta-group">
+              <Button variant="primary" size="lg" to="/treks">
+                <span>Explore All Expeditions</span>
+                <ArrowRightIcon className="icon-xs" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="lg"
+                href={buildWhatsAppUrl("Hi! I'd like help choosing a Himalayan trek.")}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <WhatsAppIcon className="icon-sm" />
+                <span>Talk to a Trip Expert</span>
+              </Button>
+            </div>
+          </div>
+
+          <HeroQuickSearch />
+        </div>
+      </section>
+
+      <StatsCounter />
+
+      <section className="section destinations-section" id="destinations" aria-labelledby="destinations-heading">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Explore By Region</p>
+              <h2 id="destinations-heading">Iconic Himalayan Destinations</h2>
+            </div>
+            <Button variant="secondary" size="sm" to="/treks">
+              <span>All Regions</span>
+              <ArrowRightIcon className="icon-xs" />
+            </Button>
+          </div>
+
+          <div className="destinations-grid">
+            {destinations.map((dest) => (
+              <Button
+                key={dest.region}
+                to={`/treks?region=${encodeURIComponent(dest.region)}`}
+                variant="ghost"
+                className="destination-card"
+                aria-label={`Explore ${dest.count} treks in ${dest.region}`}
+              >
+                <img
+                  src={dest.photo.src}
+                  alt={`${dest.region} Himalayan landscape`}
+                  width="560"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="destination-card-overlay" aria-hidden="true" />
+                <div className="destination-card-content">
+                  <div className="destination-card-top">
+                    <span className="destination-count-pill">
+                      {dest.count} {dest.count === 1 ? 'Trip' : 'Trips'}
+                    </span>
+                    {dest.minPrice && (
+                      <span className="destination-price-pill">From ₹{dest.minPrice.toLocaleString('en-IN')}</span>
+                    )}
+                  </div>
+                  <h3>{dest.region}</h3>
+                  <p className="destination-sub">{dest.subtitle}</p>
+                  <span className="destination-highlights">{dest.highlights}</span>
+                </div>
+              </Button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt" id="featured" aria-labelledby="featured-heading">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Handpicked Departures</p>
+              <h2 id="featured-heading">Signature Himalayan Expeditions</h2>
+            </div>
+            <Button variant="secondary" size="sm" to="/treks">
+              <span>View All {treks.length} Trips</span>
+              <ArrowRightIcon className="icon-xs" />
+            </Button>
+          </div>
+
+          <div className="trek-grid">
+            {(featuredTreks.length ? featuredTreks : treks.slice(0, 6)).map((trek) => (
+              <TrekCard key={trek.id || trek.slug} trek={trek} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section season-explorer-section" id="seasons" aria-labelledby="season-heading">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Seasonal Travel Calendar</p>
+              <h2 id="season-heading">When would you like to travel?</h2>
+            </div>
+            <Button variant="secondary" size="sm" to={`/treks?season=${encodeURIComponent(activeSeason)}`}>
+              <span>All {activeSeason} Treks</span>
+              <ArrowRightIcon className="icon-xs" />
+            </Button>
+          </div>
+
+          <div className="season-tabs-row" role="tablist" aria-label="Filter expeditions by travel season">
+            {SEASON_GUIDES.map((season) => (
+              <button
+                key={season.id}
+                type="button"
+                role="tab"
+                aria-selected={activeSeason === season.id}
+                className={`season-tab-btn ${activeSeason === season.id ? 'is-active' : ''}`}
+                onClick={() => setActiveSeason(season.id)}
+              >
+                <strong>{season.label}</strong>
+                <span>{season.months}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="season-spotlight-banner">
+            <div>
+              <h3>{seasonGuide.headline}</h3>
+              <p>{seasonGuide.tip}</p>
+            </div>
+            <Button variant="primary" size="sm" to={`/treks?season=${encodeURIComponent(activeSeason)}`}>
+              <span>Browse {activeSeason} Departures</span>
+              <ArrowRightIcon className="icon-xs" />
+            </Button>
+          </div>
+
+          <div className="trek-grid">
+            {seasonTreks.map((trek) => (
+              <TrekCard key={trek.slug} trek={trek} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section why-home-section section-alt" id="why-us" aria-labelledby="why-heading">
+        <div className="container why-home-grid">
+          <div className="why-home-media">
+            <img
+              src={whyPhoto.src}
+              alt={whyPhoto.alt}
+              width="760"
+              height="920"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="why-home-copy">
+            <p className="eyebrow">Why Choose Himalayan Trails</p>
+            <h2 id="why-heading">Built on alpine safety, small batches &amp; local heart.</h2>
+            <p className="why-lead">
+              Every route is scouted in-season by our base teams in Rishikesh, Dehradun, and Manali so you can focus on the mountains.
+            </p>
+            <div className="why-pillars-grid">
+              {whyPillars.map((pillar) => (
+                <article className="why-pillar-card" key={pillar.num}>
+                  <span className="why-pillar-num">{pillar.num}</span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="why-home-actions">
+              <Button variant="secondary" size="md" to="/why-us">
+                <span>Read Our Safety Standards</span>
+                <ArrowRightIcon className="icon-xs" />
+              </Button>
+              <Button variant="primary" size="md" to="/contact">
+                <span>Plan a Custom Group Trip</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <TestimonialsSlider />
+
+      <section className="section gallery-home-section" aria-labelledby="home-gallery-heading">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">From the Trail</p>
+              <h2 id="home-gallery-heading">Life above the tree line</h2>
+            </div>
+            <Button variant="secondary" size="sm" to="/treks">
+              <span>Pick Your Trail</span>
+              <ArrowRightIcon className="icon-xs" />
+            </Button>
+          </div>
+
+          <div className="home-gallery-grid">
+            {galleryShowcase.map((photo, index) => (
+              <button
+                key={photo.id}
+                type="button"
+                className="home-gallery-card"
+                onClick={() => setLightboxIndex(index)}
+                aria-label={`Open photo: ${photo.title}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="home-gallery-caption">
+                  <strong>{photo.title}</strong>
+                  <span>{photo.location}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt faq-home-section" id="faqs" aria-labelledby="home-faqs-heading">
+        <div className="container container-narrow">
+          <div className="section-heading section-heading-center">
+            <div>
+              <p className="eyebrow">Good to Know</p>
+              <h2 id="home-faqs-heading">Frequently Asked Questions</h2>
+              <p className="section-subcopy">
+                Quick answers on fitness, bookings, permits, gear, and high-altitude safety.
+              </p>
+            </div>
+          </div>
+
+          <FaqAccordion items={faqs} limit={6} showViewAll includeSchema />
+        </div>
+      </section>
+
+      <LightboxModal
+        images={galleryShowcase}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
+    </main>
   )
 }
 
 function WhyUsPage() {
+  const heroImg = imageByKey['snowy-peaks']
+  const villageImg = imageByKey['mountain-village']
+
   const principles = [
-    ['01', 'Local by nature', 'Our leaders and mountain staff know these trails, seasons and communities from lived experience.'],
-    ['02', 'Small groups, real care', 'Smaller groups leave more room for a thoughtful pace, personal guidance and genuine connection.'],
-    ['03', 'Safety without shortcuts', 'Acclimatisation-first itineraries, qualified trek leaders and essential safety equipment travel with every group.'],
-    ['04', 'Mountains, respected', 'We follow leave-no-trace practices and choose local partners wherever possible.'],
+    ['01', 'Local by nature', 'Our leaders and mountain staff know these trails, seasons, and Garhwali & Himachali communities from lived experience.'],
+    ['02', 'Small groups, real care', 'Capped at 12–14 trekkers per batch so everyone moves at a sustainable pace with 1:6 staff support.'],
+    ['03', 'Safety without shortcuts', 'Twice-daily pulse-oximeter checks, portable oxygen, wilderness first-aid kits, and conservative turnaround rules.'],
+    ['04', 'Leave-no-trace mountain ethic', 'Zero single-use plastics, packed-out camp waste, and solar/fuel-efficient base kitchens.'],
   ]
 
-  return <main className="why-page">
-    <section className="why-page-hero">
-      <img src={snowyPeaks} alt="Snow-covered Himalayan mountains" fetchPriority="high" />
-      <div className="why-page-hero-shade"></div>
-      <div className="why-page-hero-copy"><p className="eyebrow">Why Himalayan Trails</p><h1>Go farther.<br /><em>Feel more.</em></h1><p>We make room for the mountains to do what they do best: change your perspective.</p></div>
-    </section>
-    <section className="why-page-intro">
-      <p className="section-index">OUR WAY OF TRAVELLING</p><div><h2>The route matters.<br /><em>So does the way you travel it.</em></h2><p>Himalayan Trails is built around journeys that feel personal, prepared and respectful. From your first question to the final walk back to base, our team keeps the details considered and the experience beautifully uncomplicated.</p></div>
-    </section>
-    <section className="why-principles">
-      <div className="why-principles-image"><img src={mountainVillage} alt="Mountain village beneath Himalayan peaks" loading="lazy" /></div>
-      <div className="why-principles-list">{principles.map(([number, title, text]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
-    </section>
-    <section className="why-promise"><div><p className="eyebrow">The mountain promise</p><h2>Prepared for the trail.<br /><em>Present for the moment.</em></h2></div><div className="why-promise-points"><p><b>Local expertise</b>Experienced mountain teams on every departure.</p><p><b>Essential safety</b>First aid, oxygen and trek-specific equipment where needed.</p><p><b>Honest guidance</b>Clear difficulty, weather and packing advice before you commit.</p></div></section>
-    <section className="why-page-cta"><p className="eyebrow">Find your next trail</p><h2>The Himalaya is waiting.</h2><Link className="button" to="/treks">Explore all treks <span aria-hidden="true">↗</span></Link></section>
-  </main>
-}
-
-function Home({ treks, settings, faqs }) {
-  const featuredTrek = treks.find((trek) => trek.featured) || treks[0]
   return (
-    <>
-      <section className="home-hero-track">
-        <div className="hero home-hero">
-          <div className="home-photo-stack">
-            {heroPhotos.map((photo, index) => <figure className={`home-photo-frame home-photo-frame-${index + 1}`} key={photo.src}>
-              <img src={photo.src} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />
-              <figcaption><span>{String(index + 1).padStart(2, '0')} / 07 · {photo.place}</span><strong>{photo.title}</strong></figcaption>
-            </figure>)}
+    <main className="why-page">
+      <section className="catalog-banner">
+        <img
+          src={heroImg.src}
+          alt={heroImg.alt}
+          className="catalog-banner-bg"
+          width="1600"
+          height="900"
+          fetchPriority="high"
+        />
+        <div className="catalog-banner-overlay" aria-hidden="true" />
+        <div className="container catalog-banner-content">
+          <p className="eyebrow eyebrow-light">Why Himalayan Trails</p>
+          <h1>Go farther. Trek safer.</h1>
+          <p>We make room for the mountains to change your perspective—backed by rigorous alpine safety.</p>
+        </div>
+      </section>
+
+      <StatsCounter />
+
+      <section className="section">
+        <div className="container why-home-grid">
+          <div className="why-home-media">
+            <img src={villageImg.src} alt={villageImg.alt} width="760" height="920" loading="lazy" decoding="async" />
           </div>
-          <div className="hero-overlay"></div>
-          <div className="home-terrain" aria-hidden="true">
-            <span className="home-terrain-ridge home-ridge-back"></span>
-            <span className="home-terrain-ridge home-ridge-front"></span>
-          </div>
-          <div className="home-hero-top"><span>HIMALAYAN TRAILS / EST. FOR THE JOURNEY</span><span>29° 55' N — 79° 49' E</span></div>
-          <div className="hero-content">
-            <p className="hero-kicker"><span></span> Curated Himalayan journeys</p>
-            <h1>{settings.hero_title || 'Walk beyond the ordinary'}</h1>
-            <p>{settings.hero_subtitle}</p>
-            <div className="hero-search">
-              <Link className="button" to="/treks">Explore all treks <span aria-hidden="true">↗</span></Link>
-              <a className="button button-ghost" href="#featured">Discover the journey <span aria-hidden="true">↓</span></a>
+          <div className="why-home-copy">
+            <p className="eyebrow">Our Guiding Principles</p>
+            <h2>The route matters. So does how you travel it.</h2>
+            <div className="why-pillars-grid why-pillars-single">
+              {principles.map(([num, title, text]) => (
+                <article className="why-pillar-card" key={num}>
+                  <span className="why-pillar-num">{num}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="why-home-actions">
+              <Button variant="primary" size="md" to="/treks">
+                <span>Explore All Treks</span>
+                <ArrowRightIcon className="icon-xs" />
+              </Button>
+              <Button variant="secondary" size="md" to="/contact">
+                Talk to Our Team
+              </Button>
             </div>
           </div>
-          {featuredTrek && <Link className="home-feature-card" to={`/treks/${featuredTrek.slug}`}>
-            <span className="home-feature-label">THE FEATURED ROUTE</span>
-            <strong>{featuredTrek.name}</strong>
-            <span>{featuredTrek.nights ?? '—'} nights / {featuredTrek.days ?? '—'} days <i>·</i> {featuredTrek.difficulty || 'Himalayan trek'}</span>
-            <b aria-hidden="true">↗</b>
-          </Link>}
-          <a className="home-scroll-cue" href="#home-values"><span>Scroll to change the view</span><i></i></a>
-          <div className="home-hero-progress" aria-hidden="true"><span></span></div>
-        </div>
-      </section>
-      <section className="trust-strip" id="home-values">
-        <div><strong>Local expertise</strong><span>Guides who know every trail</span></div>
-        <div><strong>Small groups</strong><span>Personal attention on every route</span></div>
-        <div><strong>Safety first</strong><span>Prepared for the unexpected</span></div>
-        <div><strong>Responsible travel</strong><span>Care for mountain communities</span></div>
-      </section>
-      <section className="section" id="featured">
-        <div className="section-heading">
-          <div><p className="eyebrow">Find your next adventure</p><h2>Featured treks</h2></div>
-          <Link className="text-link" to="/treks">View all treks →</Link>
-        </div>
-        {treks.length ? <div className="trek-grid">{treks.slice(0, 3).map((trek) => <TrekCard key={trek.id} trek={trek} />)}</div> : <EmptyState text="No published treks yet." />}
-      </section>
-      <KuariPassHomeFeature />
-      <section className="why-section" id="why-us">
-        <div className="why-image">
-          <img src={mountainVillage} alt="A mountain settlement surrounded by high peaks" loading="lazy" decoding="async" />
-        </div>
-        <div className="why-content">
-          <p className="eyebrow">The Himalayan Trails difference</p>
-          <h2>More than a trek. A journey worth remembering.</h2>
-          <div className="why-list">
-            <div><span>01</span><div><h3>Expert local teams</h3><p>Certified leaders and experienced mountain staff.</p></div></div>
-            <div><span>02</span><div><h3>Carefully designed routes</h3><p>Balanced itineraries with time to acclimatise and explore.</p></div></div>
-            <div><span>03</span><div><h3>Responsible camping</h3><p>Leave-no-trace practices that respect mountains and communities.</p></div></div>
-          </div>
-        </div>
-      </section>
-      <section className="section faq-section" id="faqs">
-        <div className="section-heading"><div><p className="eyebrow">Good to know</p><h2>Frequently asked questions</h2></div></div>
-        <div className="faq-grid">{faqs.map((faq) => <details key={faq.id}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
-      </section>
-    </>
-  )
-}
-
-function EmptyState({ text }) {
-  return <div className="empty-state"><p>{text}</p></div>
-}
-
-function TrekList() {
-  const [searchParams] = useSearchParams()
-  const initialDifficulty = searchParams.get('difficulty') || ''
-  const [treks, setTreks] = useState([])
-  const [search, setSearch] = useState('')
-  const [destination, setDestination] = useState('')
-  const [difficulty, setDifficulty] = useState(initialDifficulty)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  async function load(difficultyFilter = difficulty) {
-    setLoading(true)
-    setError('')
-    try {
-      const params = new URLSearchParams()
-      if (search) params.set('search', search)
-      if (destination) params.set('destination', destination)
-      if (difficultyFilter) params.set('difficulty', difficultyFilter)
-      setTreks(await api(`/api/treks?${params}`))
-    } catch (err) { setError(err.message) } finally { setLoading(false) }
-  }
-  useEffect(() => {
-    let isCurrent = true
-
-    async function loadInitialTreks() {
-      try {
-        const params = new URLSearchParams()
-        if (initialDifficulty) params.set('difficulty', initialDifficulty)
-        const data = await api(`/api/treks?${params}`)
-        if (isCurrent) setTreks(data)
-      } catch (err) {
-        if (isCurrent) setError(err.message)
-      } finally {
-        if (isCurrent) setLoading(false)
-      }
-    }
-
-    loadInitialTreks()
-    return () => { isCurrent = false }
-  }, [initialDifficulty])
-
-  const destinations = [...new Set(treks.map((trek) => trek.destination).filter(Boolean))]
-  return (
-    <main className="catalog">
-      <section className="catalog-hero" style={{ '--catalog-image': `url("${snowyPeaks}")` }}><p className="eyebrow">Explore the Himalaya</p><h1>Find your trek</h1></section>
-      <div className="filters">
-        <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search treks, destinations..." />
-        <select value={destination} onChange={(event) => setDestination(event.target.value)}><option value="">All destinations</option>{destinations.map((item) => <option key={item}>{item}</option>)}</select>
-        <select value={difficulty} onChange={(event) => setDifficulty(event.target.value)}><option value="">All difficulty</option><option>Easy</option><option>Easy to Moderate</option><option>Moderate</option><option>Challenging</option></select>
-        <button className="button" onClick={() => load()}>Search</button>
-      </div>
-      {loading ? <div className="loading">Loading treks...</div> : error ? <div className="error-state">{error} <button onClick={() => load()}>Retry</button></div> : treks.length ? <div className="trek-grid catalog-grid">{treks.map((trek) => <TrekCard key={trek.id} trek={trek} />)}</div> : <EmptyState text="No treks match your filters." />}
-    </main>
-  )
-}
-
-function InquiryForm({ trek, settings, heading = 'Plan this trek' }) {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', travelers: 1, pickup: trek?.starting_point || '', batchId: '', message: '' })
-  const [status, setStatus] = useState('')
-  async function submit(event) {
-    event.preventDefault()
-    setStatus('Sending...')
-    try {
-      await api('/api/inquiries', { method: 'POST', body: JSON.stringify({ ...form, trekId: trek?.id }) })
-      setStatus('Thank you! Our trek team will contact you shortly.')
-      setForm({ name: '', phone: '', email: '', travelers: 1, pickup: trek?.starting_point || '', batchId: '', message: '' })
-    } catch (err) { setStatus(err.message) }
-  }
-  return (
-    <form className="inquiry-form" onSubmit={submit}>
-      <h3>{heading}</h3>
-      <p>Tell us a little about your trip.</p>
-      <div className="form-grid">
-        <label>Full name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
-        <label>Phone number<input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
-        <label>Email address<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
-        <label>Travellers<input type="number" min="1" value={form.travelers} onChange={(e) => setForm({ ...form, travelers: e.target.value })} /></label>
-        {trek?.batches?.length > 0 && <label>Preferred departure<select value={form.batchId} onChange={(e) => setForm({ ...form, batchId: e.target.value })}><option value="">Choose a date</option>{trek.batches.map((batch) => <option key={batch.id} value={batch.id}>{batch.departure_date}</option>)}</select></label>}
-        <label>Pickup location<input value={form.pickup} onChange={(e) => setForm({ ...form, pickup: e.target.value })} /></label>
-      </div>
-      <label>Message<textarea rows="3" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></label>
-      <button className="button" type="submit">Send inquiry</button>
-      {status && <p className="form-status">{status}</p>}
-      {settings.whatsapp && <a className="whatsapp-link" href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer">Chat on WhatsApp</a>}
-    </form>
-  )
-}
-
-function ContactPage({ settings }) {
-  const phone = settings.phone ? String(settings.phone).replace(/[^\d+]/g, '') : ''
-  const whatsapp = settings.whatsapp ? String(settings.whatsapp).replace(/\D/g, '') : ''
-  const whatsappUrl = whatsapp ? `https://wa.me/${whatsapp}` : ''
-
-  return (
-    <main className="contact-page">
-      <section className="contact-intro">
-        <div className="contact-intro-copy">
-          <p className="eyebrow">A real person, a better journey</p>
-          <h1>Let’s talk about your next adventure.</h1>
-          <p>Questions about a route, the right season, or what to pack? Our local team is happy to help you plan.</p>
-        </div>
-        <div className="contact-direct-card">
-          <span className="contact-direct-kicker">QUICK CONTACT</span>
-          <h2>Prefer a quick conversation?</h2>
-          {whatsappUrl && (
-            <a className="contact-whatsapp-button" href={whatsappUrl} target="_blank" rel="noreferrer">
-              <WhatsAppIcon />
-              <span>Chat with us on WhatsApp</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          <div className="contact-detail-list">
-            {phone && <a href={`tel:${phone}`}><span>Call our team</span><strong>{settings.phone}</strong></a>}
-            {settings.email && <a href={`mailto:${settings.email}`}><span>Email us</span><strong>{settings.email}</strong></a>}
-          </div>
-        </div>
-      </section>
-      <section className="contact-form-section">
-        <div className="contact-form-copy">
-          <p className="eyebrow">Send us a note</p>
-          <h2>We’ll help you find your way.</h2>
-          <p>Share a few details and our trek team will get back to you.</p>
-        </div>
-        <div className="contact-form-card">
-          <InquiryForm trek={null} settings={settings} heading="Send us an inquiry" />
         </div>
       </section>
     </main>
   )
 }
 
-function TrekDetail({ settings }) {
-  const { slug } = useParams()
-  const [trek, setTrek] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-  useEffect(() => {
-    api(`/api/treks/${slug}`).then(setTrek).catch((err) => setError(err.message)).finally(() => setLoading(false))
-  }, [slug])
-  if (loading) return <div className="loading detail-loading">Loading trek...</div>
-  if (error) return <div className="error-state">{error}</div>
+function FaqsPage({ faqs }) {
   return (
-    <main className="trek-story">
-      <section className="trek-hero-track">
-        <div className="trek-hero-sticky" style={{ '--trek-image': `url("${trek.cover_image || fallbackImage}")` }}>
-          <div className="trek-hero-photo"></div>
-          <div className="trek-photo-stack" aria-hidden="true">
-            {heroPhotos.map((photo, index) => <figure className={`trek-photo-frame trek-photo-frame-${index + 1}`} key={photo.src}>
-              <img src={photo.src} alt="" loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />
-              <figcaption><span>{String(index + 1).padStart(2, '0')} / 07 · {photo.place}</span><strong>{photo.title}</strong></figcaption>
-            </figure>)}
-          </div>
-          <div className="trek-hero-shade"></div>
-          <div className="trek-hero-top">
-            <Link className="back-link" to="/treks">← All journeys</Link>
-            <span className="hero-location">{trek.destination}{trek.category ? ` / ${trek.category}` : ''}</span>
-          </div>
-          <div className="trek-hero-copy">
-            <p className="hero-overline"><span></span> A Himalayan field note</p>
-            <h1>{trek.name}</h1>
-            <p className="trek-hero-description">{trek.short_description}</p>
-            <div className="trek-hero-meta">
-              <span>{trek.nights ?? '—'} nights <i>/</i> {trek.days ?? '—'} days</span>
-              <span>{trek.difficulty || 'Difficulty on request'}</span>
-              <span>{trek.altitude || 'Altitude varies'}</span>
+    <main className="faqs-page">
+      <section className="page-header-band">
+        <div className="container">
+          <p className="eyebrow eyebrow-light">Everything You Need Before Trailhead</p>
+          <h1>Frequently Asked Questions</h1>
+          <p>Browse by topic—booking, fitness preparation, safety &amp; AMS, packing gear, and cancellations.</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container container-narrow">
+          <FaqAccordion items={faqs} showCategories includeSchema />
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function ContactPage({ settings, treks }) {
+  const contact = getContactInfo(settings)
+  const whatsappUrl = buildWhatsAppUrl("Hi! I'd like to enquire about upcoming Himalayan treks.")
+
+  return (
+    <main className="contact-page-wrap">
+      <section className="page-header-band">
+        <div className="container">
+          <p className="eyebrow eyebrow-light">Plan With Real Mountain Experts</p>
+          <h1>Contact &amp; Trek Enquiries</h1>
+          <p>Questions about trail fitness, snow conditions, group bookings, or gear rentals? Reach us directly.</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container contact-grid-layout">
+          <div className="contact-info-stack">
+            <div className="contact-dark-card">
+              <p className="eyebrow eyebrow-light">Direct Channels</p>
+              <h2>Speak with our trek desk</h2>
+              <p className="contact-card-sub">Fastest replies on WhatsApp during trail seasons.</p>
+
+              <Button variant="whatsapp" size="lg" href={whatsappUrl} target="_blank" rel="noreferrer" className="w-full">
+                <WhatsAppIcon className="icon-sm" />
+                <span>Chat on WhatsApp</span>
+              </Button>
+
+              <ul className="contact-methods-list">
+                <li>
+                  <PhoneIcon className="icon-sm" />
+                  <div>
+                    <span>Call Us</span>
+                    <a href={`tel:${contact.phoneHref}`}>{contact.phoneDisplay}</a>
+                  </div>
+                </li>
+                <li>
+                  <MailIcon className="icon-sm" />
+                  <div>
+                    <span>Email Us</span>
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  </div>
+                </li>
+                <li>
+                  <MapPinIcon className="icon-sm" />
+                  <div>
+                    <span>Base Office</span>
+                    <strong>{contact.address}</strong>
+                  </div>
+                </li>
+                <li>
+                  <ClockIcon className="icon-sm" />
+                  <div>
+                    <span>Office Hours</span>
+                    <strong>{contact.officeHours}</strong>
+                  </div>
+                </li>
+              </ul>
             </div>
-            <a className="hero-book-link" href="#inquiry">
-              <span>Enquire about this trek</span>
-              <span className="hero-book-price">
-                {trek.price_mode === 'on_request' || !trek.price
-                  ? 'Price on request'
-                  : `₹${Number(trek.price).toLocaleString('en-IN')}`}
-              </span>
-              <span className="hero-book-arrow" aria-hidden="true">↗</span>
-            </a>
+
+            <div className="contact-map-card">
+              <div className="contact-map-header">
+                <h3>Find our Rishikesh Base</h3>
+                <a href={contact.mapDirectionsUrl} target="_blank" rel="noreferrer">
+                  Open in Maps ↗
+                </a>
+              </div>
+              <iframe
+                title="Himalayan Trails base office map"
+                src={contact.mapEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
-          <a className="scroll-cue" href="#trek-overview"><span>Scroll to explore</span><i></i></a>
-          <div className="hero-progress" aria-hidden="true"><span></span></div>
-        </div>
-      </section>
-      <a className="story-floating-cta" href="#inquiry"><span>Plan your journey</span><i aria-hidden="true">↗</i></a>
 
-      <section className="trek-facts-bento" id="trek-overview">
-        <div className="fact-intro"><span className="section-index">01 / THE JOURNEY</span><p>Made for the ones who find their way by looking up.</p></div>
-        <div className="fact-tile"><span>Duration</span><strong>{trek.nights ?? '—'}N <i>/</i> {trek.days ?? '—'}D</strong></div>
-        <div className="fact-tile"><span>Highest point</span><strong>{trek.altitude || '—'}</strong></div>
-        <div className="fact-tile"><span>Trail character</span><strong>{trek.difficulty || '—'}</strong></div>
-        <div className="fact-tile"><span>Best window</span><strong>{trek.best_season || 'Seasonal'}</strong></div>
-        <div className="fact-tile fact-start"><span>Meet at</span><strong>{trek.starting_point || 'Details on request'}</strong></div>
+          <div className="contact-form-panel">
+            <InquiryForm
+              trek={null}
+              treks={treks}
+              showTrekSelect
+              heading="Send us a trek enquiry"
+            />
+          </div>
+        </div>
       </section>
+    </main>
+  )
+}
 
-      <section className="editorial-overview">
-        <div className="editorial-heading">
-          <span className="section-index">02 / THE FEELING</span>
-          <p>A little farther from the familiar.<br />A little closer to yourself.</p>
+function NotFoundPage() {
+  return (
+    <main className="notfound-page">
+      <div className="container">
+        <div className="state-card notfound-card">
+          <MountainIcon className="notfound-icon" />
+          <p className="eyebrow">404 · Trail Not Found</p>
+          <h1>Looks like this ridge isn’t on our map.</h1>
+          <p>The page you’re looking for may have moved or the URL has a typo.</p>
+          <div className="state-actions">
+            <Button variant="primary" size="md" to="/">Back to Home</Button>
+            <Button variant="secondary" size="md" to="/treks">Browse All Treks</Button>
+          </div>
         </div>
-        <div className="editorial-copy">
-          <p className="editorial-kicker">{trek.destination || 'The Himalaya'}{trek.category ? ` · ${trek.category}` : ''}</p>
-          <h2>{trek.name}<br /><em>in your own words.</em></h2>
-          <p className="editorial-description">{trek.full_description || trek.short_description}</p>
-          <a href="#itinerary" className="editorial-link">Follow the route <span>↓</span></a>
-        </div>
-      </section>
-
-      <section className="trek-gallery" aria-label={`${trek.name} gallery`}>
-        <figure className="gallery-frame gallery-main">
-          <img src={trek.cover_image || fallbackImage} alt={`${trek.name} mountain landscape`} loading="lazy" decoding="async" />
-          <figcaption><span>THE LANDSCAPE</span><strong>{trek.destination || 'Himalayan range'}</strong></figcaption>
-        </figure>
-        <figure className="gallery-frame gallery-detail">
-          <img src={trek.itinerary?.find((day) => day.image)?.image || trek.cover_image || fallbackImage} alt={`${trek.name} trail view`} loading="lazy" decoding="async" />
-          <figcaption><span>ON THE TRAIL</span><strong>{trek.itinerary?.find((day) => day.image)?.title || 'A different kind of stillness'}</strong></figcaption>
-        </figure>
-        <div className="gallery-note"><span className="gallery-note-mark">“</span><p>Take only memories.<br />Leave room for wonder.</p><span className="section-index">THE MOUNTAIN PROMISE</span></div>
-      </section>
-
-      <section className="itinerary-editorial" id="itinerary">
-        <div className="itinerary-heading">
-          <span className="section-index">03 / THE WAY THERE</span>
-          <h2>One day at<br /><em>a time.</em></h2>
-          <p>Every trail has its own rhythm. Here’s how this one unfolds.</p>
-        </div>
-        <div className="timeline editorial-timeline">
-          {trek.itinerary?.map((day) => <details className="timeline-day" key={day.id} open={day.day_number === 1}>
-            <summary><span className="day-number">{String(day.day_number).padStart(2, '0')}</span><div><small>{day.route || `DAY ${day.day_number}`}</small><strong>{day.title}</strong></div><span className="timeline-toggle" aria-hidden="true">+</span></summary>
-            <div className="day-details"><p>{day.description}</p><div>{day.altitude && <span><b>Altitude</b>{day.altitude}</span>}{day.trek_distance && <span><b>Trek</b>{day.trek_distance}{day.trek_duration ? ` · ${day.trek_duration}` : ''}</span>}{day.drive_distance && <span><b>Drive</b>{day.drive_distance}{day.drive_duration ? ` · ${day.drive_duration}` : ''}</span>}{day.meals && <span><b>Meals</b>{day.meals}</span>}{day.accommodation && <span><b>Stay</b>{day.accommodation}</span>}</div></div>
-          </details>)}  
-        </div>
-      </section>
-
-      <section className="inclusions-editorial">
-        <div className="inclusions-heading"><span className="section-index">04 / THE DETAILS</span><h2>Thoughtfully<br /><em>taken care of.</em></h2></div>
-        <div className="inclusions-bento">
-          <div className="inclusion-card inclusion-positive"><span className="bento-label">WITH YOU</span><h3>Included</h3><ul>{trek.inclusions?.map((item, i) => <li key={i}><span>+</span>{item}</li>)}</ul></div>
-          <div className="inclusion-card inclusion-negative"><span className="bento-label">YOURS TO BRING</span><h3>Not included</h3><ul>{trek.exclusions?.map((item, i) => <li key={i}><span>—</span>{item}</li>)}</ul></div>
-          <div className="policy-card"><span className="bento-label">BEFORE YOU GO</span><h3>A few important notes</h3>{trek.policies?.map((item, i) => <p className="policy" key={i}>{item}</p>)}</div>
-        </div>
-      </section>
-
-      <section className="booking-editorial" id="inquiry">
-        <div className="booking-intro">
-          <span className="section-index">05 / YOUR NEXT CHAPTER</span>
-          <p className="booking-overline">The mountains are calling.</p>
-          <h2>Let’s make<br /><em>it yours.</em></h2>
-          <p>Share a few details and our trek team will help you find the right way forward.</p>
-          <div className="booking-reminder"><span>01</span><p>No commitment.<br />Just a conversation.</p></div>
-        </div>
-        <div className="booking-form-wrap"><InquiryForm trek={trek} settings={settings} /></div>
-      </section>
+      </div>
     </main>
   )
 }
@@ -612,7 +842,7 @@ function Admin() {
   return (
     <main className="admin-shell">
       <aside className="admin-sidebar">
-        <Link className="brand admin-brand" to="/"><span className="brand-mark">HT</span><span>Himalayan Trails</span></Link>
+        <a className="brand admin-brand" href="/"><span className="brand-mark">HT</span><span>Himalayan Trails</span></a>
         <nav>
           {['dashboard', 'treks', 'batches', 'inquiries', 'settings'].map((item) => <button className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}>{item[0].toUpperCase() + item.slice(1)}</button>)}
         </nav>
@@ -631,7 +861,7 @@ function Admin() {
               <div><span>New inquiries</span><strong>{dashboard.newInquiries}</strong></div>
             </div>
             <div className="admin-panel"><h2>Recent inquiries</h2>
-              {dashboard.recentInquiries.length ? <table><thead><tr><th>ID</th><th>Customer</th><th>Trek</th><th>Status</th></tr></thead><tbody>{dashboard.recentInquiries.map((item) => <tr key={item.id}><td>{item.inquiry_no}</td><td>{item.name}<small>{item.phone}</small></td><td>{item.trek_name || 'General'}</td><td><span className="status-badge">{item.status}</span></td></tr>)}</tbody></table> : <EmptyState text="No inquiries yet." />}
+              {dashboard.recentInquiries.length ? <table><thead><tr><th>ID</th><th>Customer</th><th>Trek</th><th>Status</th></tr></thead><tbody>{dashboard.recentInquiries.map((item) => <tr key={item.id}><td>{item.inquiry_no}</td><td>{item.name}<small>{item.phone}</small></td><td>{item.trek_name || 'General'}</td><td><span className="status-badge">{item.status}</span></td></tr>)}</tbody></table> : <div className="empty-state"><p>No inquiries yet.</p></div>}
             </div>
           </>
         )}
@@ -670,7 +900,7 @@ function Admin() {
         )}
         {tab === 'batches' && <BatchAdmin batches={batches} treks={treks} onReload={async () => setBatches(await api('/api/admin/batches'))} />}
         {tab === 'inquiries' && (
-          <div className="admin-panel"><table><thead><tr><th>Inquiry</th><th>Customer</th><th>Trek</th><th>Travellers</th><th>Status</th></tr></thead><tbody>{inquiries.map((item) => <tr key={item.id}><td><strong>{item.inquiry_no}</strong><small>{item.created_at}</small></td><td>{item.name}<small>{item.phone}</small></td><td>{item.trek_name || 'General'}</td><td>{item.travelers}</td><td><select className="status-select" value={item.status} onChange={(e) => updateInquiry(item, e.target.value)}>{['New','Contacted','Follow-up','Interested','Booking Pending','Confirmed','Cancelled','Closed'].map((value) => <option key={value}>{value}</option>)}</select></td></tr>)}</tbody></table>{!inquiries.length && <EmptyState text="No inquiries yet." />}</div>
+          <div className="admin-panel"><table><thead><tr><th>Inquiry</th><th>Customer</th><th>Trek</th><th>Travellers</th><th>Status</th></tr></thead><tbody>{inquiries.map((item) => <tr key={item.id}><td><strong>{item.inquiry_no}</strong><small>{item.created_at}</small></td><td>{item.name}<small>{item.phone}</small></td><td>{item.trek_name || 'General'}</td><td>{item.travelers}</td><td><select className="status-select" value={item.status} onChange={(e) => updateInquiry(item, e.target.value)}>{['New','Contacted','Follow-up','Interested','Booking Pending','Confirmed','Cancelled','Closed'].map((value) => <option key={value}>{value}</option>)}</select></td></tr>)}</tbody></table>{!inquiries.length && <div className="empty-state"><p>No inquiries yet.</p></div>}</div>
         )}
         {tab === 'settings' && (
           <form className="admin-panel settings-form" onSubmit={saveSettings}>
@@ -734,42 +964,108 @@ function BatchAdmin({ batches, treks, onReload }) {
   )
 }
 
-function App() {
-  const { pathname, search: routeSearch, hash } = useLocation()
-  const [treks, setTreks] = useState([])
-  const [settings, setSettings] = useState({})
-  const [faqs, setFaqs] = useState([])
+function useDocumentMeta(pathname) {
   useEffect(() => {
-    Promise.all([api('/api/treks'), api('/api/settings'), api('/api/faqs')])
-      .then(([trekData, settingData, faqData]) => { setTreks(trekData); setSettings(settingData); setFaqs(faqData) })
-      .catch(() => {})
+    const metaByPath = {
+      '/': {
+        title: 'Himalayan Trails | Guided Himalayan Treks in India',
+        description: 'Small-group, safety-first Himalayan treks across Uttarakhand & Himachal Pradesh led by certified local guides.',
+      },
+      '/treks': {
+        title: 'All Himalayan Treks | Filter by Difficulty, Duration & Price | Himalayan Trails',
+        description: 'Explore Kuari Pass, Kedarkantha, Valley of Flowers, Hampta Pass, Roopkund, and more curated Himalayan treks.',
+      },
+      '/why-us': {
+        title: 'Why Choose Himalayan Trails | Certified Guides & Alpine Safety',
+        description: 'Discover our 1:6 staff ratio, NIM-certified leaders, daily oximeter checks, and Leave-No-Trace mountain ethic.',
+      },
+      '/faqs': {
+        title: 'Himalayan Trekking FAQs | Fitness, Packing, Permits & Refunds | Himalayan Trails',
+        description: 'Answers to all questions about minimum age, fitness, AMS safety, permits, packing lists, and cancellation policies.',
+      },
+      '/contact': {
+        title: 'Contact & Trek Enquiries | Himalayan Trails',
+        description: 'Reach our Rishikesh & Dehradun trek desk by phone, email, WhatsApp, or quick enquiry form.',
+      },
+    }
+
+    const meta = metaByPath[pathname]
+    if (meta) {
+      document.title = meta.title
+      const descTag = document.querySelector('meta[name="description"]')
+      if (descTag) descTag.setAttribute('content', meta.description)
+      const ogTitle = document.querySelector('meta[property="og:title"]')
+      if (ogTitle) ogTitle.setAttribute('content', meta.title)
+    }
+  }, [pathname])
+}
+
+export default function App() {
+  const { pathname, search: routeSearch, hash } = useLocation()
+  const [treks, setTreks] = useState(seededTreks)
+  const [settings, setSettings] = useState({})
+  const [faqs, setFaqs] = useState(faqsData)
+
+  useDocumentMeta(pathname)
+
+  useEffect(() => {
+    Promise.allSettled([api('/api/treks'), api('/api/settings'), api('/api/faqs')]).then(
+      ([trekRes, settingRes, faqRes]) => {
+        if (trekRes.status === 'fulfilled' && Array.isArray(trekRes.value) && trekRes.value.length > 0) {
+          setTreks(enrichTreks(trekRes.value))
+        }
+        if (settingRes.status === 'fulfilled' && settingRes.value) {
+          setSettings(settingRes.value)
+        }
+        if (faqRes.status === 'fulfilled' && Array.isArray(faqRes.value) && faqRes.value.length > 2) {
+          setFaqs(faqRes.value)
+        }
+      }
+    )
   }, [])
 
   useEffect(() => {
-    // Keep navigation predictable while allowing in-page links to use native smooth scrolling.
-    if (hash) return
+    if (hash) {
+      const id = hash.slice(1)
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [pathname, routeSearch, hash])
+
+  const activeTrekSlug = pathname.startsWith('/treks/') ? pathname.replace('/treks/', '').replace(/\/$/, '') : ''
+  const activeTrekName = activeTrekSlug
+    ? treks.find((t) => t.slug === activeTrekSlug)?.name
+    : ''
+
   return (
-    <>
+    <TravelProvider>
       <Routes>
         <Route path="/admin" element={<Admin />} />
-        <Route path="*" element={
-          <>
-            <Header key={`${pathname}${routeSearch}`} settings={settings} />
-            <Routes>
-              <Route path="/" element={<Home treks={treks} settings={settings} faqs={faqs} />} />
-              <Route path="/treks" element={<TrekList key={routeSearch} />} />
-              <Route path="/treks/:slug" element={<TrekDetail key={pathname} settings={settings} />} />
-              <Route path="/contact" element={<ContactPage settings={settings} />} />
-              <Route path="/why-us" element={<WhyUsPage />} />
-            </Routes>
-            <Footer settings={settings} />
-          </>
-        } />
+        <Route
+          path="*"
+          element={
+            <>
+              <Header key={`${pathname}${routeSearch}`} settings={settings} />
+              <Routes>
+                <Route path="/" element={<HomePage treks={treks} settings={settings} faqs={faqs} />} />
+                <Route path="/treks" element={<TrekListPage initialTreks={treks} />} />
+                <Route path="/treks/:slug" element={<TrekDetailPage treks={treks} />} />
+                <Route path="/why-us" element={<WhyUsPage />} />
+                <Route path="/faqs" element={<FaqsPage faqs={faqs} />} />
+                <Route path="/contact" element={<ContactPage settings={settings} treks={treks} />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+              <Footer settings={settings} treks={treks} />
+              <FloatingActions trekName={activeTrekName} />
+              <SavedTripsDrawer treks={treks} />
+            </>
+          }
+        />
       </Routes>
-    </>
+    </TravelProvider>
   )
 }
-
-export default App

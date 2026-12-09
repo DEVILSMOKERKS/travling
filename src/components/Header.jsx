@@ -1,39 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import Button from './Button.jsx'
+import { ArrowRightIcon, CloseIcon, HeartIcon, MailIcon, PhoneIcon, WhatsAppIcon } from './Icons.jsx'
+import { buildWhatsAppUrl, getContactInfo } from '../config/siteConfig.js'
+import { useTravel } from '../context/travelStore.js'
 
-const difficultyLevels = ['Easy', 'Easy to Moderate', 'Moderate', 'Challenging']
+export { WhatsAppIcon }
 
-function PhoneIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-      <path d="M7.2 3.8 9.5 7.4 8 9.1a14 14 0 0 0 6.9 6.9l1.7-1.5 3.6 2.3-.7 3.1a2 2 0 0 1-2.1 1.5A18.5 18.5 0 0 1 2.6 6.6a2 2 0 0 1 1.5-2.1l3.1-.7Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-export function WhatsAppIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-      <path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M9 8.5c.3-.5.6-.4.9-.1l.8 1.2c.2.3.1.5-.1.8l-.4.5a5 5 0 0 0 2.5 2.5l.5-.4c.3-.2.5-.3.8-.1l1.2.8c.3.2.4.6-.1.9-.5.4-1.2.6-1.8.4-2.4-.7-4.5-2.8-5.2-5.2-.2-.6 0-1.3.4-1.8Z" fill="currentColor" />
-    </svg>
-  )
-}
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-      <path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+const difficultyLevels = ['Easy', 'Easy to Moderate', 'Moderate', 'Difficult']
 
 function TrekMenuItems({ onNavigate }) {
   return (
     <div className="trek-menu-content">
       <div className="trek-menu-primary">
-        <Link className="header-menu-item" to="/treks" onClick={onNavigate}>All treks <span aria-hidden="true">→</span></Link>
-        <Link className="header-menu-item" to="/#featured" onClick={onNavigate}>Featured treks <span aria-hidden="true">→</span></Link>
+        <Link className="header-menu-item" to="/treks" onClick={onNavigate}>
+          All treks <span aria-hidden="true">→</span>
+        </Link>
+        <Link className="header-menu-item" to="/#featured" onClick={onNavigate}>
+          Featured treks <span aria-hidden="true">→</span>
+        </Link>
       </div>
       <div className="trek-menu-group">
         <span className="header-menu-label">By difficulty</span>
@@ -45,7 +30,7 @@ function TrekMenuItems({ onNavigate }) {
               to={`/treks?difficulty=${encodeURIComponent(level)}`}
               onClick={onNavigate}
             >
-              {level}<span aria-hidden="true">→</span>
+              {level} <span aria-hidden="true">→</span>
             </Link>
           ))}
         </div>
@@ -54,21 +39,23 @@ function TrekMenuItems({ onNavigate }) {
   )
 }
 
-function Header({ settings = {} }) {
+export default function Header({ settings = {} }) {
   const { pathname } = useLocation()
   const menuButtonRef = useRef(null)
   const closeButtonRef = useRef(null)
   const trekTriggerRef = useRef(null)
   const drawerWasOpen = useRef(false)
-  const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 80)
+  const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 60)
   const [desktopTreksOpen, setDesktopTreksOpen] = useState(false)
   const [mobileTreksOpen, setMobileTreksOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const hasDarkHero = pathname === '/' || /^\/treks\/[^/]+\/?$/.test(pathname)
+
+  const contact = getContactInfo(settings)
+  const { savedSlugs, tripRequests, setDrawerOpen } = useTravel()
+  const plannerCount = savedSlugs.length + tripRequests.length
+  const whatsappUrl = buildWhatsAppUrl("Hi! I'd like to plan a Himalayan trek with Himalayan Trails.")
+  const hasDarkHero = pathname === '/' || /^\/treks\/[^/]+\/?$/.test(pathname) || pathname === '/why-us'
   const isSolid = !hasDarkHero || scrolled
-  const phone = settings.phone ? String(settings.phone).replace(/[^\d+]/g, '') : ''
-  const whatsapp = settings.whatsapp ? String(settings.whatsapp).replace(/\D/g, '') : ''
-  const whatsappUrl = whatsapp ? `https://wa.me/${whatsapp}` : ''
 
   const closeMenus = () => {
     setDesktopTreksOpen(false)
@@ -81,12 +68,11 @@ function Header({ settings = {} }) {
     const updateScrollState = () => {
       if (frameId) return
       frameId = window.requestAnimationFrame(() => {
-        const next = window.scrollY > 80
-        setScrolled((current) => current === next ? current : next)
+        const next = window.scrollY > 60
+        setScrolled((current) => (current === next ? current : next))
         frameId = 0
       })
     }
-
     window.addEventListener('scroll', updateScrollState, { passive: true })
     return () => {
       window.removeEventListener('scroll', updateScrollState)
@@ -95,11 +81,21 @@ function Header({ settings = {} }) {
   }, [])
 
   useEffect(() => {
-    if (!mobileOpen) return undefined
+    if (!desktopTreksOpen) return undefined
+    const handleDocKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setDesktopTreksOpen(false)
+        trekTriggerRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleDocKeyDown)
+    return () => document.removeEventListener('keydown', handleDocKeyDown)
+  }, [desktopTreksOpen])
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMobileOpen(false)
@@ -107,7 +103,6 @@ function Header({ settings = {} }) {
         menuButtonRef.current?.focus()
       }
     }
-
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = previousOverflow
@@ -121,31 +116,43 @@ function Header({ settings = {} }) {
     drawerWasOpen.current = mobileOpen
   }, [mobileOpen])
 
-  const handleDesktopEscape = (event) => {
-    if (event.key !== 'Escape' || !desktopTreksOpen) return
-    setDesktopTreksOpen(false)
-    trekTriggerRef.current?.focus()
-  }
-
   return (
-    <header className={`site-header public-header ${isSolid ? 'is-solid' : 'is-transparent'} ${scrolled ? 'is-scrolled' : ''} ${mobileOpen ? 'drawer-open' : ''}`} onKeyDown={handleDesktopEscape}>
+    <header
+      className={`site-header public-header ${isSolid ? 'is-solid' : 'is-transparent'} ${scrolled ? 'is-scrolled' : ''} ${mobileOpen ? 'drawer-open' : ''}`}
+    >
       <div className="header-utility">
-        <span className="header-utility-note">Himalayan trails, thoughtfully travelled</span>
+        <span className="header-utility-note">Certified Himalayan Guides · Small Groups · Safety First</span>
         <div className="header-utility-links">
-          {phone && <a href={`tel:${phone}`}><PhoneIcon /><span>Call Us</span></a>}
-          <Link to="/contact" onClick={closeMenus}>Enquire</Link>
-          {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer"><WhatsAppIcon /><span>WhatsApp</span></a>}
+          <a href={`tel:${contact.phoneHref}`}>
+            <PhoneIcon className="icon-xs" />
+            <span>{contact.phoneDisplay}</span>
+          </a>
+          <a href={`mailto:${contact.email}`}>
+            <MailIcon className="icon-xs" />
+            <span>{contact.email}</span>
+          </a>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer">
+            <WhatsAppIcon className="icon-xs" />
+            <span>WhatsApp</span>
+          </a>
         </div>
       </div>
 
       <div className="header-main">
-        <Link className="brand header-brand" to="/" onClick={closeMenus} aria-label={`${settings.site_name || 'Himalayan Trails'} home`}>
+        <Link
+          className="brand header-brand"
+          to="/"
+          onClick={closeMenus}
+          aria-label={`${contact.siteName} home`}
+        >
           <span className="brand-mark" aria-hidden="true">HT</span>
-          <span className="header-brand-name">{settings.site_name || 'Himalayan Trails'}</span>
+          <span className="header-brand-name">{contact.siteName}</span>
         </Link>
 
         <nav className="header-desktop-nav" aria-label="Main">
-          <NavLink className="header-nav-link" to="/" end onClick={closeMenus}>Home</NavLink>
+          <NavLink className="header-nav-link" to="/" end onClick={closeMenus}>
+            Home
+          </NavLink>
           <div
             className={`header-treks-dropdown ${desktopTreksOpen ? 'is-open' : ''}`}
             onMouseEnter={() => setDesktopTreksOpen(true)}
@@ -158,96 +165,171 @@ function Header({ settings = {} }) {
             }}
           >
             <button
+              ref={trekTriggerRef}
+              type="button"
               aria-controls="desktop-treks-menu"
               aria-expanded={desktopTreksOpen}
               aria-current={pathname.startsWith('/treks') ? 'page' : undefined}
               className="header-nav-link header-dropdown-trigger"
-              onClick={() => setDesktopTreksOpen(true)}
-              ref={trekTriggerRef}
-              type="button"
+              onClick={() => setDesktopTreksOpen((open) => !open)}
             >
-              Treks <span className="header-chevron" aria-hidden="true"></span>
+              <span>Treks</span>
+              <span className="header-chevron" aria-hidden="true" />
             </button>
             <div className="header-dropdown-panel" id="desktop-treks-menu" hidden={!desktopTreksOpen}>
               <TrekMenuItems onNavigate={closeMenus} />
             </div>
           </div>
-          <Link className="header-nav-link" to="/why-us" onClick={closeMenus}>Why us</Link>
-          <a className="header-nav-link" href="/#faqs" onClick={closeMenus}>FAQs</a>
-          <Link className="header-nav-link" to="/contact" onClick={closeMenus}>Contact</Link>
-          <Link className="header-nav-link header-winter-link" to="/treks?difficulty=Easy%20to%20Moderate" onClick={closeMenus}>
-            Winter Treks <span className="header-new-pill">New</span>
-          </Link>
+          <NavLink className="header-nav-link" to="/why-us" onClick={closeMenus}>
+            Why Us
+          </NavLink>
+          <NavLink className="header-nav-link" to="/faqs" onClick={closeMenus}>
+            FAQs
+          </NavLink>
+          <NavLink className="header-nav-link" to="/contact" onClick={closeMenus}>
+            Contact
+          </NavLink>
         </nav>
 
         <div className="header-desktop-action">
-          <Link className="header-cta" to="/treks" onClick={closeMenus}>Plan your trek <ArrowIcon /></Link>
+          <button
+            type="button"
+            className="header-saved-btn"
+            onClick={() => {
+              closeMenus()
+              setDrawerOpen(true)
+            }}
+            aria-label={`Open My Trips and Bucket List (${plannerCount} items)`}
+          >
+            <HeartIcon className="icon-xs" filled={savedSlugs.length > 0} />
+            <span>My Trips</span>
+            {plannerCount > 0 && <span className="header-saved-badge">{plannerCount}</span>}
+          </button>
+          <Button variant="primary" size="sm" to="/treks" onClick={closeMenus}>
+            <span>Explore Treks</span>
+            <ArrowRightIcon className="icon-xs" />
+          </Button>
         </div>
 
-        <button
-          aria-controls="mobile-site-navigation"
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="header-menu-toggle"
-          onClick={() => setMobileOpen((open) => !open)}
-          ref={menuButtonRef}
-          type="button"
-        >
-          <span></span><span></span><span></span>
-        </button>
+        <div className="header-mobile-controls">
+          <button
+            type="button"
+            className="header-saved-btn header-saved-btn-compact"
+            onClick={() => {
+              closeMenus()
+              setDrawerOpen(true)
+            }}
+            aria-label={`Open My Trips (${plannerCount})`}
+          >
+            <HeartIcon className="icon-xs" filled={savedSlugs.length > 0} />
+            {plannerCount > 0 && <span className="header-saved-badge">{plannerCount}</span>}
+          </button>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-controls="mobile-site-navigation"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="header-menu-toggle"
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
 
       <button
+        type="button"
         aria-hidden="true"
         className={`header-drawer-backdrop ${mobileOpen ? 'is-visible' : ''}`}
         onClick={() => setMobileOpen(false)}
         tabIndex={-1}
-        type="button"
       />
 
       <aside
-        aria-hidden={!mobileOpen}
-        className={`header-drawer ${mobileOpen ? 'is-open' : ''}`}
         id="mobile-site-navigation"
+        aria-hidden={!mobileOpen}
+        aria-label="Mobile navigation"
+        className={`header-drawer ${mobileOpen ? 'is-open' : ''}`}
         inert={!mobileOpen}
       >
         <div className="header-drawer-top">
-          <span>Explore Himalayan Trails</span>
-          <button aria-label="Close navigation menu" className="header-drawer-close" onClick={() => setMobileOpen(false)} ref={closeButtonRef} type="button">×</button>
+          <span className="header-drawer-title">Menu</span>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            aria-label="Close navigation menu"
+            className="header-drawer-close"
+            onClick={() => setMobileOpen(false)}
+          >
+            <CloseIcon className="icon-sm" />
+          </button>
         </div>
+
         <nav aria-label="Mobile main" className="header-mobile-nav">
-          <NavLink className="header-mobile-link" to="/" end onClick={closeMenus}>Home</NavLink>
+          <NavLink className="header-mobile-link" to="/" end onClick={closeMenus}>
+            Home
+          </NavLink>
           <div className="header-mobile-accordion">
             <button
+              type="button"
               aria-controls="mobile-treks-menu"
               aria-expanded={mobileTreksOpen}
               className="header-mobile-link header-mobile-accordion-trigger"
               onClick={() => setMobileTreksOpen((open) => !open)}
-              type="button"
             >
-              Treks <span className={`header-accordion-icon ${mobileTreksOpen ? 'is-open' : ''}`} aria-hidden="true"></span>
+              <span>Treks</span>
+              <span className={`header-accordion-icon ${mobileTreksOpen ? 'is-open' : ''}`} aria-hidden="true" />
             </button>
             <div className="header-mobile-treks-panel" id="mobile-treks-menu" hidden={!mobileTreksOpen}>
               <TrekMenuItems onNavigate={closeMenus} />
             </div>
           </div>
-          <Link className="header-mobile-link header-mobile-winter" to="/treks?difficulty=Easy%20to%20Moderate" onClick={closeMenus}>
-            Winter Treks <span className="header-new-pill">New</span>
-          </Link>
-          <Link className="header-mobile-link" to="/why-us" onClick={closeMenus}>Why us</Link>
-          <a className="header-mobile-link" href="/#faqs" onClick={closeMenus}>FAQs</a>
-          <Link className="header-mobile-link" to="/contact" onClick={closeMenus}>Contact</Link>
+          <NavLink className="header-mobile-link" to="/why-us" onClick={closeMenus}>
+            Why Us
+          </NavLink>
+          <NavLink className="header-mobile-link" to="/faqs" onClick={closeMenus}>
+            FAQs
+          </NavLink>
+          <NavLink className="header-mobile-link" to="/contact" onClick={closeMenus}>
+            Contact
+          </NavLink>
         </nav>
+
         <div className="header-drawer-actions">
-          <Link className="header-cta" to="/treks" onClick={closeMenus}>Plan your trek <ArrowIcon /></Link>
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={() => {
+              closeMenus()
+              setDrawerOpen(true)
+            }}
+          >
+            <HeartIcon className="icon-xs" filled={savedSlugs.length > 0} />
+            <span>My Trips &amp; Bucket List ({plannerCount})</span>
+          </Button>
+          <Button variant="primary" size="md" to="/treks" onClick={closeMenus}>
+            <span>Explore All Treks</span>
+            <ArrowRightIcon className="icon-xs" />
+          </Button>
           <div className="header-drawer-contacts">
-            {phone && <a href={`tel:${phone}`}><PhoneIcon /><span>Call Us</span></a>}
-            {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer"><WhatsAppIcon /><span>WhatsApp</span></a>}
+            <a href={`tel:${contact.phoneHref}`}>
+              <PhoneIcon className="icon-xs" />
+              <span>Call Us</span>
+            </a>
+            <a href={`mailto:${contact.email}`}>
+              <MailIcon className="icon-xs" />
+              <span>Email</span>
+            </a>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer">
+              <WhatsAppIcon className="icon-xs" />
+              <span>WhatsApp</span>
+            </a>
           </div>
         </div>
       </aside>
     </header>
   )
 }
-
-export default Header
