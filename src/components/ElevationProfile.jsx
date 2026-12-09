@@ -57,18 +57,23 @@ export default function ElevationProfile({ itinerary = [], maxAltitude = '' }) {
       <div className="elevation-svg-wrap">
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Trek elevation profile chart">
           <defs>
-            <linearGradient id="htElevFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#E26D2D" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#E26D2D" stopOpacity="0.02" />
+            <linearGradient id="htElevFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FF5A2C" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.06" />
+            </linearGradient>
+            <linearGradient id="htElevStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#0EA5E9" />
+              <stop offset="60%" stopColor="#FF5A2C" />
+              <stop offset="100%" stopColor="#EC4899" />
             </linearGradient>
           </defs>
 
-          <line x1={padX} y1={padTop} x2={width - padX} y2={padTop} stroke="#E2DDD1" strokeDasharray="4 4" />
-          <line x1={padX} y1={padTop + plotH / 2} x2={width - padX} y2={padTop + plotH / 2} stroke="#E2DDD1" strokeDasharray="4 4" />
-          <line x1={padX} y1={height - padBottom} x2={width - padX} y2={height - padBottom} stroke="#E2DDD1" />
+          <line x1={padX} y1={padTop} x2={width - padX} y2={padTop} stroke="#DFE5F4" strokeDasharray="4 4" />
+          <line x1={padX} y1={padTop + plotH / 2} x2={width - padX} y2={padTop + plotH / 2} stroke="#DFE5F4" strokeDasharray="4 4" />
+          <line x1={padX} y1={height - padBottom} x2={width - padX} y2={height - padBottom} stroke="#DFE5F4" />
 
           <path d={areaPath} fill="url(#htElevFill)" />
-          <path d={linePath} fill="none" stroke="#E26D2D" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={linePath} fill="none" stroke="url(#htElevStroke)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
 
           {coords.map((pt, idx) => {
             const isPeak = idx === peakIndex
@@ -78,8 +83,8 @@ export default function ElevationProfile({ itinerary = [], maxAltitude = '' }) {
                   cx={pt.x}
                   cy={pt.y}
                   r={isPeak ? 6 : 4}
-                  fill={isPeak ? '#0F2622' : '#FFFFFF'}
-                  stroke="#E26D2D"
+                  fill={isPeak ? '#131C3E' : '#FFFFFF'}
+                  stroke="#FF5A2C"
                   strokeWidth={isPeak ? 3 : 2.2}
                 />
                 {isPeak && (
@@ -89,7 +94,7 @@ export default function ElevationProfile({ itinerary = [], maxAltitude = '' }) {
                     textAnchor="middle"
                     fontSize="11"
                     fontWeight="700"
-                    fill="#0F2622"
+                    fill="#131C3E"
                   >
                     {pt.feet.toLocaleString('en-IN')} ft
                   </text>
@@ -100,7 +105,7 @@ export default function ElevationProfile({ itinerary = [], maxAltitude = '' }) {
                   textAnchor="middle"
                   fontSize="11"
                   fontWeight="600"
-                  fill="#556662"
+                  fill="#525E80"
                 >
                   D{pt.day}
                 </text>

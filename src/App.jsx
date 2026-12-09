@@ -233,7 +233,7 @@ function HomePage({ treks, settings, faqs }) {
   const [activeSeason, setActiveSeason] = useState('Winter')
   const contact = getContactInfo(settings)
   const featuredTreks = treks.filter((t) => t.featured).slice(0, 6)
-  const heroPhoto = imageByKey['snowy-peaks']
+  const heroPhoto = imageByKey['himalayan-snow-hero'] || imageByKey['snowy-peaks']
   const whyPhoto = imageByKey['mountain-village']
 
   const destinations = DESTINATION_CARDS.map((dest) => {
@@ -289,10 +289,22 @@ function HomePage({ treks, settings, faqs }) {
           src={heroPhoto.src}
           alt={heroPhoto.alt}
           className="hero-banner-img"
-          width="1600"
-          height="900"
+          width="1344"
+          height="756"
           fetchPriority="high"
         />
+        <video
+          className="hero-banner-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={heroPhoto.src}
+          aria-hidden="true"
+        >
+          <source src="/videos/himalayan-snow-4k.mp4" type="video/mp4" />
+        </video>
         <div className="hero-banner-overlay" aria-hidden="true" />
         <div className="container hero-banner-content">
           <div className="hero-copy-block">
@@ -334,7 +346,7 @@ function HomePage({ treks, settings, faqs }) {
           <HeroQuickSearch />
         </div>
         <svg className="hero-ridge-divider" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 72V38l165-16 140 24 210-36 185 32 195-28 235 34 155-22 155 24v22H0Z" fill="#0F2622" />
+          <path d="M0 72V38l165-16 140 24 210-36 185 32 195-28 235 34 155-22 155 24v22H0Z" fill="#131C3E" />
         </svg>
       </section>
 

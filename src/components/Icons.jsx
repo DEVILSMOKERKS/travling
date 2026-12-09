@@ -175,9 +175,9 @@ export function ShieldCheckIcon({ className = '' }) {
 export function BrandLogoMark({ className = '' }) {
   return (
     <svg className={className} aria-hidden="true" viewBox="0 0 32 32" fill="none">
-      <circle cx="22.5" cy="8.5" r="3" fill="#F6BE84" />
-      <path d="M3 24 11.5 9.5l5.3 8.2 3.7-5.2L29 24H3Z" fill="currentColor" fillOpacity="0.95" />
-      <path d="m8.2 15.1 3.3 2.1 2.9-2.7" stroke="#E26D2D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="22.5" cy="8.5" r="3" fill="#FFD166" />
+      <path d="M3 24 11.5 9.5l5.3 8.2 3.7-5.2L29 24H3Z" fill="currentColor" fillOpacity="0.96" />
+      <path d="m8.2 15.1 3.3 2.1 2.9-2.7" stroke="#FF5A2C" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

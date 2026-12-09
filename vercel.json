@@ -6,7 +6,7 @@
   },
   "rewrites": [
     {
-      "source": "/((?!api/|uploads/|assets/|favicon\\.svg|icons\\.svg).*)",
+      "source": "/((?!api/|uploads/|videos/|assets/|favicon\\.svg|icons\\.svg).*)",
       "destination": "/index.html"
     }
   ]
